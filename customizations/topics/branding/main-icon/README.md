@@ -24,10 +24,9 @@ keeping this concern separate from Windows executable resource icons.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `b5bbfc0f3dc2bf9aa6759960b18dc179bcbd673e`.
-- PCK test size-bound follow-up for the larger custom artwork:
-  `06972f99a32b7d963ac489f00b204ef45e1a4422`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `branding.main-icon` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

@@ -4,6 +4,18 @@
 
 ## 维护脚本回归
 
+正式构建产物的隔离回归使用 `python customizations/tests/test_release_artifacts.py`，覆盖完整清单投放、服务文件保留、失败屏障与恢复、路径/链接/平台检查以及三目标构建编排。真实仅暂存验证及新默认输出位置见 [构建与分发接入](../BUILD-RELEASE.md)。这些测试不向实际监听目录投放。
+
+暂存清理回归使用 `python customizations/tests/test_build_staging.py`，覆盖预览与执行、数量与时间保留规则、活动构建、失败投放、恢复备份、文件损坏和链接保护，以及清理与投放的互斥。
+
+验证脚本通过 `scripts/lib/VerificationProcess.ps1` 直接启动引擎，不依赖 `rtk.exe` 或用户目录中的清理脚本。超时仅终止本次启动并持有句柄的进程，不按可执行文件名扫描、清理其他项目。参数边界、退出码、超时及无关进程保护由 `verification-process.ps1` 回归覆盖。
+
+传入 Godot 的 `.console.exe` 时，执行器直接运行同目录的 `.exe` 并重定向输出，避免只终止控制台包装器而遗留实际引擎。可运行 `verification-process.ps1 -GodotPath engine/bin/godot.windows.editor.x86_64.console.exe`，额外验证真实引擎超时后没有遗留子进程。
+
+解析同时支持 Godot 官方包装器的 `_console.exe`、` console.exe` 和 `console.exe` 后缀。Template 模式在复制、重命名前解析实际引擎，避免复制了改名后无法工作的包装器。合并 stdout/stderr 时会在必要处补换行，保证行首 `ERROR:` 检测不会被 stdout 的未换行尾部遮住；单独的输出日志保留原有内容。
+
+动态主题 runner 的 `-EnginePath` 默认指向本工作区 `engine/`，并将其设为进程工作目录，使 C++ 测试正确找到 `tests/data`。使用其他源码 checkout 的编译体时应同时传入对应的 `-EnginePath`。合并日志和分离日志均在输出目录中；分离日志后缀为 `.stdout.log` 与 `.stderr.log`，遵循现有日志忽略规则。
+
 从 MiDot 根目录运行：
 
 ```powershell

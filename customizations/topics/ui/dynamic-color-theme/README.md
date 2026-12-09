@@ -57,11 +57,9 @@ and refer to semantic Material color roles instead of hard-coded colors.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `5884522a3dd1b906d8d08086decc30dfa53e3202`.
-- The September 2026 optimization stack adds 13 reviewable commits from
-  `c6963d8` through `3a6537d06bca0cbcacfa8f70952ad9451deba199`.
-  The task/commit mapping is in the [final plan](FINAL_OPTIMIZATION_PLAN.md).
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.dynamic-color-theme` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

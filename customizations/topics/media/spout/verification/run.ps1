@@ -32,18 +32,8 @@ if (-not $project.StartsWith($expectedPrefix, [System.StringComparison]::Ordinal
     throw "Refusing to manage a smoke project outside the customization temp root: $project"
 }
 
-function Get-MatchingGodotProcesses {
-    @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        try {
-            $_.Path -and ([System.IO.Path]::GetFullPath($_.Path) -eq $godot)
-        } catch {
-            $false
-        }
-    })
-}
+. (Join-Path $customizations "scripts/lib/VerificationProcess.ps1")
 
-$baselineIds = @(Get-MatchingGodotProcesses | Select-Object -ExpandProperty Id)
-$leaked = @()
 try {
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
@@ -56,13 +46,12 @@ try {
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $godot --verbose --headless --path $project --script "res://smoke.gd" *> $log
-        $exitCode = $LASTEXITCODE
+        $exitCode = Invoke-VerificationProcess -Executable $godot -Arguments @('--verbose', '--headless', '--path', $project, '--script', 'res://smoke.gd') -WorkingDirectory $engine -LogPath $log
     } finally {
         $ErrorActionPreference = $previousErrorActionPreference
     }
 
-    $output = Get-Content -LiteralPath $log -Raw -Encoding Unicode
+    $output = Get-Content -LiteralPath $log -Raw -Encoding UTF8
     if ($exitCode -ne 0) {
         Write-Output $output
         throw "Spout lifecycle smoke failed with exit code $exitCode."
@@ -85,17 +74,10 @@ try {
         }
     }
 } finally {
-    $leaked = @(Get-MatchingGodotProcesses | Where-Object { $baselineIds -notcontains $_.Id })
-    foreach ($process in $leaked) {
-        Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    }
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
     }
 }
 
-if ($leaked.Count -ne 0) {
-    throw "Cleaned $($leaked.Count) leaked Godot smoke process(es)."
-}
 
 Write-Output "Spout lifecycle smoke passed."

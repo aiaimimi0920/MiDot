@@ -408,6 +408,35 @@ try {
         "Initialization from the updated catalog failed: $($afterUpdate.Text)"
     )
 
+    # A release base remains pinned while master follows newer official commits.
+    Write-TestUtf8NoBom -Path (Join-Path $upstream "after-release.txt") -Content "after release`n"
+    [void](Invoke-TestGit -Repository $upstream -Arguments @("add", "after-release.txt"))
+    [void](Invoke-TestGit -Repository $upstream -Arguments @("commit", "-m", "Advance beyond release"))
+    $releaseMirror = @(Invoke-TestGit -Repository $upstream -Arguments @("rev-parse", "HEAD"))[0]
+    $pinnedUpdate = Invoke-TestScript -Name "update-engine.ps1" -Arguments @(
+        "-EnginePath", $bootstrapped, "-StackPath", $stack, "-TargetCommit", $newUpstream
+    )
+    Assert-TestEqual 0 $pinnedUpdate.ExitCode "Pinned update failed: $($pinnedUpdate.Text)"
+    Assert-TestEqual $releaseMirror @(Invoke-TestGit -Repository $bootstrapped -Arguments @("rev-parse", "master"))[0] "Pinned update did not advance master."
+    Assert-TestTrue (-not (Test-Path (Join-Path $bootstrapped "after-release.txt"))) "Post-release source leaked into personal branch."
+    $pinnedExport = Invoke-TestScript -Name "export-patches.ps1" -Arguments @(
+        "-EnginePath", $bootstrapped, "-StackPath", $stack, "-Replace"
+    )
+    Assert-TestEqual 0 $pinnedExport.ExitCode "Pinned re-export failed: $($pinnedExport.Text)"
+    $pinnedLock = Get-Content (Join-Path $stack "stack.lock.json") -Raw | ConvertFrom-Json
+    Assert-TestEqual $newUpstream $pinnedLock.upstream.commit "Export lost release base."
+    Assert-TestEqual $releaseMirror $pinnedLock.upstream.mirrorCommit "Export lost mirror identity."
+    $pinnedInitialize = Invoke-TestScript -Name "initialize-engine.ps1" -Arguments @(
+        "-EnginePath", (Join-Path $testRoot "pinned-release"), "-StackPath", $stack, "-UpstreamUrl", $upstream
+    )
+    Assert-TestEqual 0 $pinnedInitialize.ExitCode "Pinned initialization failed: $($pinnedInitialize.Text)"
+    $downgrade = Invoke-TestScript -Name "update-engine.ps1" -Arguments @(
+        "-EnginePath", $bootstrapped, "-StackPath", $stack, "-TargetCommit", $initialBase
+    )
+    Assert-TestEqual 3 $downgrade.ExitCode "An older release base was accepted."
+    Assert-TestTrue (-not (Test-Path (Join-Path $bootstrapped '.git/patch-stack-update.json'))) "Rejected downgrade left pending state."
+    Write-Output "PASS release: pinned rebase, independent master, repeat export, exact initialization, downgrade rejection"
+
     . (Join-Path $PSScriptRoot "reliability.ps1")
 
     Write-Output "PASS export: ordered text and binary patches"
@@ -417,6 +446,7 @@ try {
     Write-Output "PASS conflict: preserved git am state and abort recovery"
     Write-Output "PASS integrity: patch and incremental bundle SHA-256 drift detection"
     Write-Output "PASS update: fetch + rebase + re-export + verification"
+    & (Join-Path $PSScriptRoot "verification-process.ps1")
     Write-Output "All patch-stack integration tests passed."
     exit 0
 }
@@ -435,4 +465,3 @@ finally {
         Remove-Item -LiteralPath $resolvedTestRoot -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
-

@@ -2,7 +2,7 @@
 /engine/
 /engine.initialize-*/
 
-# Local compiled releases.
+# Retired local release directories (older clones may still contain them).
 /export/
 /export.stage-*/
 

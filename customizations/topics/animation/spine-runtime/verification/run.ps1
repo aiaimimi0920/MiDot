@@ -28,15 +28,7 @@ if (-not $project.StartsWith($expectedPrefix, [System.StringComparison]::Ordinal
     throw "Refusing to manage a smoke project outside the customization temp root: $project"
 }
 
-function Get-MatchingGodotProcesses {
-    @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        try {
-            $_.Path -and ([System.IO.Path]::GetFullPath($_.Path) -eq $godot)
-        } catch {
-            $false
-        }
-    })
-}
+. (Join-Path $customizations "scripts/lib/VerificationProcess.ps1")
 
 function Invoke-SpineSmoke {
     param(
@@ -48,19 +40,16 @@ function Invoke-SpineSmoke {
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $godot @Arguments *> $log
-        $exitCode = $LASTEXITCODE
+        $exitCode = Invoke-VerificationProcess -Executable $godot -Arguments $Arguments -WorkingDirectory $engine -LogPath $log
     } finally {
         $ErrorActionPreference = $previousErrorActionPreference
     }
     if ($exitCode -ne 0) {
-        Get-Content -LiteralPath $log -Encoding Unicode
+        Get-Content -LiteralPath $log -Encoding UTF8
         throw "Godot smoke failed with exit code ${exitCode}: $LogName"
     }
 }
 
-$baselineIds = @(Get-MatchingGodotProcesses | Select-Object -ExpandProperty Id)
-$leaked = @()
 try {
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
@@ -75,9 +64,9 @@ try {
     Invoke-SpineSmoke -Arguments @("--headless", "--path", $project, "--script", "res://invalid_load.gd") -LogName "invalid-load.log"
     Invoke-SpineSmoke -Arguments @("--headless", "--path", $project, "--script", "res://atlas_load.gd") -LogName "atlas-load.log"
 
-    $classLog = Get-Content -LiteralPath (Join-Path $project "class-smoke.log") -Raw -Encoding Unicode
-    $invalidLog = Get-Content -LiteralPath (Join-Path $project "invalid-load.log") -Raw -Encoding Unicode
-    $atlasLog = Get-Content -LiteralPath (Join-Path $project "atlas-load.log") -Raw -Encoding Unicode
+    $classLog = Get-Content -LiteralPath (Join-Path $project "class-smoke.log") -Raw -Encoding UTF8
+    $invalidLog = Get-Content -LiteralPath (Join-Path $project "invalid-load.log") -Raw -Encoding UTF8
+    $atlasLog = Get-Content -LiteralPath (Join-Path $project "atlas-load.log") -Raw -Encoding UTF8
     if ($classLog.IndexOf("SPINE_SMOKE_OK", [System.StringComparison]::Ordinal) -lt 0) {
         throw "Class smoke success marker is missing."
     }
@@ -88,17 +77,10 @@ try {
         throw "Atlas-load success marker is missing."
     }
 } finally {
-    $leaked = @(Get-MatchingGodotProcesses | Where-Object { $baselineIds -notcontains $_.Id })
-    foreach ($process in $leaked) {
-        Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    }
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
     }
 }
 
-if ($leaked.Count -ne 0) {
-    throw "Cleaned $($leaked.Count) leaked Godot smoke process(es)."
-}
 
 Write-Output "Spine runtime smoke passed."

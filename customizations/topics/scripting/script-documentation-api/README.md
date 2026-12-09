@@ -25,8 +25,9 @@ parser and completion surface.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `dfb6dc26b39b98e68ad7a95980b78e379d96ad01`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `scripting.script-documentation-api` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

@@ -19,8 +19,9 @@ state.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `f5c1a46be5cc699a6e9ef6b78c30b2a61621a812`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `editor.headless-export-teardown` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 
@@ -53,6 +54,11 @@ The smoke creates a controlled minimal project, intentionally exports to a
 missing parent directory, requires exit code 1, rejects the former singleton
 null diagnostic, and cleans only its own project and newly leaked matching Godot
 processes.
+
+Defaults use the current editor and release template in `engine/bin/`, built by
+`customizations/scripts/build-release.ps1`. Use `-EnginePath`,
+`-GodotExecutable` or `-TemplateExecutable` to override them. The retired
+workspace `export/` directory is not a test dependency.
 
 ## Upstream status
 

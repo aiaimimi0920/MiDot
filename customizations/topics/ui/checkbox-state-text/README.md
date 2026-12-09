@@ -34,8 +34,9 @@ icons as a safe fallback.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `23998d8bb0ede7b7a38f70a65d42a5a50fe8bb37`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.checkbox-state-text` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

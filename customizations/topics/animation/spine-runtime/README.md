@@ -37,10 +37,9 @@ resources and nodes.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `380a06d5f6639e714da91b092a04672e019bac67`.
-- Rendering-boundary hardening follow-up:
-  `dc4089cb4f97e3424d5cb12c07441b9a852eb2cd`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `animation.spine-runtime` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 
@@ -63,6 +62,10 @@ to current Godot without replacing newer upstream ownership/lifetime rules.
 
 Run the topic verifier, compile an editor with the module, import a licensed
 sample skeleton, render it, and exercise animation switching and editor reload.
+
+Compile Linux debug and release export templates as well as the editor.
+`SpineAnimationTrack.cpp` includes `<cfloat>` directly for `FLT_MAX`; template
+builds must not depend on editor-only transitive includes for this constant.
 
 The license-independent smoke suite validates class registration, empty
 resource/node behavior, editor initialization, safe rejection of a truncated

@@ -4,508 +4,549 @@
     "upstream":  {
                      "remote":  "origin",
                      "branch":  "master",
-                     "ref":  "origin/master",
-                     "commit":  "5d1cd20f9117e4721fce626454e2323eb9462d0a"
+                     "ref":  "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+                     "commit":  "c51ff06e8836a70ea905701c081bf94124dcd6ce",
+                     "mirrorCommit":  "798e627baf40842d483cd5b11f05958bd059fda2"
                  },
     "integration":  {
                         "branch":  "personal/main",
-                        "commit":  "aa99fb9b9e029fb7406c8521bc00efe4565cdf6f"
+                        "commit":  "919f0283ee110fa66c31f468c1a8112a0cbd7bf7"
                     },
-    "generatedAtUtc":  "2026-10-22T16:46:19.4091984Z",
+    "generatedAtUtc":  "2026-11-12T20:20:25.4291887Z",
     "sourceRepositoryWasShallow":  true,
-    "patchCount":  61,
+    "patchCount":  66,
     "patches":  [
                     {
                         "position":  1,
                         "topic":  "runtime.process-api",
-                        "sourceCommit":  "10136b15300d0af31dae9cab84e465777c12d681",
+                        "sourceCommit":  "4385d2521f71906e0ba1be52fd45176af13ff63a",
                         "subject":  "Core: add scriptable process API",
                         "file":  "patches/runtime/process-api/0001-Core-add-scriptable-process-API.patch",
-                        "sha256":  "7e6f33d291c3920e1f6a620b07357d0c839488cd56ec71d3804ba86e55476e02"
+                        "sha256":  "3e17724e0d7d538105cc6327e299c9ce57621efae670ab076701ed69ac469ceb"
                     },
                     {
                         "position":  2,
                         "topic":  "scripting.gdscript-helper",
-                        "sourceCommit":  "efaaf9e9ca4b1d52731a3cd236a231d14e922983",
+                        "sourceCommit":  "c5cdfdb2420540904e2ea598bdd98947eba9b4d4",
                         "subject":  "GDScript: expose editor analysis helper",
                         "file":  "patches/scripting/gdscript-helper/0002-GDScript-expose-editor-analysis-helper.patch",
-                        "sha256":  "561e16c87ca284763d98a432b3ada80260a5d4524e52735bb0761f5db92083d6"
+                        "sha256":  "2ae17d63f0fc69fff0348dbc9f846f0bd61f3317ea4723549b87e233e4508804"
                     },
                     {
                         "position":  3,
                         "topic":  "media.gif-support",
-                        "sourceCommit":  "fc3bb43bc05e49c28a9fc1a2b3fc244ba3f9b88a",
+                        "sourceCommit":  "f53d466e1ad5e1e7514df32cf759b38df35bf84c",
                         "subject":  "GIF: add animated image support",
                         "file":  "patches/media/gif-support/0003-GIF-add-animated-image-support.patch",
-                        "sha256":  "875eefa86be199172b98b53af3b7b18cb82ef3c30618f27c592bca7fcc590b67"
+                        "sha256":  "cc8ef17dbb7509a30d4e081ed35c7dee7831713a43b9e2beb772cf7a3c95276d"
                     },
                     {
                         "position":  4,
                         "topic":  "media.spout",
-                        "sourceCommit":  "d57a83f780f076d90d7c692cc2c1b68db15269ec",
+                        "sourceCommit":  "e2c4ceba75b2f6a376b8c69da8bccf005ba372a2",
                         "subject":  "Spout: add Windows texture sharing bridge",
                         "file":  "patches/media/spout/0004-Spout-add-Windows-texture-sharing-bridge.patch",
-                        "sha256":  "e1eb2ee3b64f7522a4264186c42a8e70ccad3aa828153536e7c68ee7d20b7bb0"
+                        "sha256":  "eff2ee8883fe405f76d94f68a7d08efb664812826a3014619cdf74f37402ca7e"
                     },
                     {
                         "position":  5,
                         "topic":  "animation.spine-runtime",
-                        "sourceCommit":  "012adbdf70d2b04368fdfbc287e3aa30613a7e21",
+                        "sourceCommit":  "df1158fc9efe47f9be04465c4c163f77376db9a0",
                         "subject":  "Spine: add animation runtime integration",
                         "file":  "patches/animation/spine-runtime/0005-Spine-add-animation-runtime-integration.patch",
-                        "sha256":  "218499cc4e05ba93a2d73a70865b67710dce3e752d1d2760baa43b656d818543"
+                        "sha256":  "66d6733774302028fc12a7413c00a1ed1f86525be2d2b404aeaa2ffe32810871"
                     },
                     {
                         "position":  6,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "b03f575b6993a636e22631046c7c4a25a3fe3457",
+                        "sourceCommit":  "9dd5c2b7b2e6884a69ddb5bbbbe181688f8d7ec0",
                         "subject":  "Theme: add dynamic color scheme support",
                         "file":  "patches/ui/dynamic-color-theme/0006-Theme-add-dynamic-color-scheme-support.patch",
-                        "sha256":  "f5cc03ce72aa9654e74498f47c4773b363193a80d9abc81859a2dd3098135741"
+                        "sha256":  "e007a8a6b9bad4b7252896ba7f14eefbb01c995dde49a335f66343aaa69018d3"
                     },
                     {
                         "position":  7,
                         "topic":  "branding.windows-icons",
-                        "sourceCommit":  "c83153f9614bfdaf5a056892d7b66c39a6799901",
+                        "sourceCommit":  "6eeeeae9615fd391a1b6271483c5c2c0129da85c",
                         "subject":  "Windows: use personal executable icons",
                         "file":  "patches/branding/windows-icons/0007-Windows-use-personal-executable-icons.patch",
-                        "sha256":  "e828f2e40582e1d88774b7cc45e3df318259241f04b34e73b9b3c5da4b28d918"
+                        "sha256":  "ae8d961a9102151600f07d5d26af9f2fdb490e2f867d133ebdc0e185b4ab143f"
                     },
                     {
                         "position":  8,
                         "topic":  "ui.texture-button-hit-test-api",
-                        "sourceCommit":  "5ec762b853adc869c11a64251b4808d6bccd16ae",
+                        "sourceCommit":  "ca633ef3db4d0ae15b04536bc16c7272deac629f",
                         "subject":  "feat(gui): expose TextureButton hit testing",
                         "file":  "patches/ui/texture-button-hit-test-api/0008-feat-gui-expose-TextureButton-hit-testing.patch",
-                        "sha256":  "4dcaca190bcf14baad7a5b0c6fd399bcf293d132583740de73ad197d22cf8028"
+                        "sha256":  "21f2979e6ddaa4fa8c4c3af888f8d6f0aef7671e0e58566e35111995ec9a8498"
                     },
                     {
                         "position":  9,
                         "topic":  "security.encrypted-key-reversal",
-                        "sourceCommit":  "0adbb98420fd0de211d22e08b7d621754406781c",
+                        "sourceCommit":  "59296171939e2e25721d0546215d3cd792fb9310",
                         "subject":  "feat(security): reverse encrypted file keys",
                         "file":  "patches/security/encrypted-key-reversal/0009-feat-security-reverse-encrypted-file-keys.patch",
-                        "sha256":  "44a65ca367b8fe37f1c52d0274f5a7efd4b86fb3c6abc2ac837bb350c2f79eaf"
+                        "sha256":  "9b8cf30d13d51f45fc23bef212e59e15b3edd2e1b5ad865a7635a831b6278e29"
                     },
                     {
                         "position":  10,
                         "topic":  "scripting.script-documentation-api",
-                        "sourceCommit":  "b8f6f0d8f6e551e24816fe9e02ee4b4172ba0eec",
+                        "sourceCommit":  "fa9f16b31753978d28bbdc186b516757134475f1",
                         "subject":  "feat(scripting): expose script documentation",
                         "file":  "patches/scripting/script-documentation-api/0010-feat-scripting-expose-script-documentation.patch",
-                        "sha256":  "74fe148791473bac4de5d3b8385705d29087851267d838de079b3bec33713507"
+                        "sha256":  "bee1a73ee9fab9beb225baf9e995eb70b4b2028e903ff06d955560537b38f678"
                     },
                     {
                         "position":  11,
                         "topic":  "media.gif-streaming-exporter",
-                        "sourceCommit":  "b198dd8d68c8e966d94f806f8cedf4a4be410f8c",
+                        "sourceCommit":  "22a1c3e238f74e4bf02fb2732488e8603a710ec7",
                         "subject":  "feat(gif): add streaming exporter API",
                         "file":  "patches/media/gif-streaming-exporter/0011-feat-gif-add-streaming-exporter-API.patch",
-                        "sha256":  "82497b294fe93e95f6d08e06151ad658f014c694127b5b6acd028cd85dc50e81"
+                        "sha256":  "43934d355d9ed79be22f4ce73edf0f8372c8c020bafd4af92361005a36161cd9"
                     },
                     {
                         "position":  12,
                         "topic":  "branding.main-icon",
-                        "sourceCommit":  "a508d1ba8cc96ac6d497b7b590696bf954aedf83",
+                        "sourceCommit":  "220df9cf06764efa4ea9077513c4ea6aa981c5f3",
                         "subject":  "feat(branding): add personal main icon",
                         "file":  "patches/branding/main-icon/0012-feat-branding-add-personal-main-icon.patch",
-                        "sha256":  "d7eec1a1478b96c725b4aa3f015d2ad797d7d929ecc53074424afcddb266708b"
+                        "sha256":  "8ee0973b07e4475f95aa558621d71054f9758b9e4ec36cac8d49ddbeea159f45"
                     },
                     {
                         "position":  13,
                         "topic":  "build.profiles.fortune-wheel",
-                        "sourceCommit":  "7dfef15921b5a86829a41496a555a4283c4fd9bd",
+                        "sourceCommit":  "145f7c0bbe8cc6024b781ca1c65612612cf570ee",
                         "subject":  "build: add Fortune Wheel profiles",
                         "file":  "patches/build/profiles/fortune-wheel/0013-build-add-Fortune-Wheel-profiles.patch",
-                        "sha256":  "34e134b194039f56378c7b55a302545fc9f5f74261c78573d51f94c984a7f182"
+                        "sha256":  "b89d9844dfcca338d63b39506b164ae60a303eaef9c1d053e2da817b176e7ec6"
                     },
                     {
                         "position":  14,
                         "topic":  "ui.color-role-transform",
-                        "sourceCommit":  "900ca95a1b0ea146ad04dd2cf617326718d43536",
+                        "sourceCommit":  "ce06449fac67c14645723078e8af5c684742b91b",
                         "subject":  "feat(theme): add color role transforms",
                         "file":  "patches/ui/color-role-transform/0014-feat-theme-add-color-role-transforms.patch",
-                        "sha256":  "343d61bc9709429c1aada4473c0563c2679ad1e08129877a1e2e765d677d3bb2"
+                        "sha256":  "150605f8baa99ae76efa439d8e43ed86af66029eecfc0c8d02bf9ce0587ccca5"
                     },
                     {
                         "position":  15,
                         "topic":  "ui.button-state-layers",
-                        "sourceCommit":  "74c5b4eb83d4a95aabbd903528503e1e4ad2eed6",
+                        "sourceCommit":  "501bea89276f2d5e8bdd50a9a49d53a1cea4f944",
                         "subject":  "feat(gui): add button state layers",
                         "file":  "patches/ui/button-state-layers/0015-feat-gui-add-button-state-layers.patch",
-                        "sha256":  "ce5c3fd1a832320a99c5176332b036a21868aafdacf32a6ae0f019295d6f01c4"
+                        "sha256":  "303668178e98588d61e4b9e2133cf8f196b4cb5cf25b3898861ea14355b452ba"
                     },
                     {
                         "position":  16,
                         "topic":  "ui.stylebox-elevation",
-                        "sourceCommit":  "6fb5961f9485ed7c71597af4d5b3c90c37733f44",
+                        "sourceCommit":  "2e7086ac9c1bc0727818727256794ce706529a66",
                         "subject":  "feat(theme): add Material elevation shadows",
                         "file":  "patches/ui/stylebox-elevation/0016-feat-theme-add-Material-elevation-shadows.patch",
-                        "sha256":  "e08558274934179327d90f5ae81d0f866e80e1195d145a632c5b7e96942eecf3"
+                        "sha256":  "67858e0c09e053a4fb498e7c273d675dbcd96f5e975368d3e6957a938634b051"
                     },
                     {
                         "position":  17,
                         "topic":  "ui.texture-button-state-text",
-                        "sourceCommit":  "0db897410f0a792349b3f4d6a5409f56d7140f61",
+                        "sourceCommit":  "80e17e75679d996a1e5942212e2cf55e88fd9063",
                         "subject":  "feat(gui): add TextureButton state text",
                         "file":  "patches/ui/texture-button-state-text/0017-feat-gui-add-TextureButton-state-text.patch",
-                        "sha256":  "fa292cd00e2f3420534fe71e13442c89380fd02c4ded8ded1416701611b9d0c1"
+                        "sha256":  "63dd02248341fef6c6cb108cd652d74bf22f6f6b33fda7c64f0594073f92e306"
                     },
                     {
                         "position":  18,
                         "topic":  "ui.theme-string-items",
-                        "sourceCommit":  "578db0140d40fae512985fb26bae8bfd733dfd0a",
+                        "sourceCommit":  "ae39e1d6a4905d0ebe9747ea74325092a9076a68",
                         "subject":  "feat(theme): add string theme items",
                         "file":  "patches/ui/theme-string-items/0018-feat-theme-add-string-theme-items.patch",
-                        "sha256":  "67e3881f989def8266f709d4b0bb62c3fdc49c312034b7d7362ab2f62c1b61ad"
+                        "sha256":  "9093e696fc9634a398309731a087f0d121d9556e14cf0983ea21f15514ee7e63"
                     },
                     {
                         "position":  19,
                         "topic":  "ui.button-text-icon",
-                        "sourceCommit":  "5483b7cdc3ebf99052db1cb6f2efbdffd166f33f",
+                        "sourceCommit":  "ec46226ace939039e76758bbf5c153f95ebcc666",
                         "subject":  "feat(gui): add Button text icons",
                         "file":  "patches/ui/button-text-icon/0019-feat-gui-add-Button-text-icons.patch",
-                        "sha256":  "6d9caeaa460756af3efc63e32f668ffc463205f94260c6cd98b75ade13571f6f"
+                        "sha256":  "49b76b172677aacdbb2f5287dfb892eb1af508a4c97d3b17e209b6fc11bd5da9"
                     },
                     {
                         "position":  20,
                         "topic":  "ui.custom-icon-font",
-                        "sourceCommit":  "b5d4537d08590f6055136c972c43470661f30e52",
+                        "sourceCommit":  "f589b7ca7087011c30204228ea6fa3083bebaed3",
                         "subject":  "feat(theme): add custom icon font support",
                         "file":  "patches/ui/custom-icon-font/0020-feat-theme-add-custom-icon-font-support.patch",
-                        "sha256":  "4f0dc007f408714dd7a6dcf1ac350f80f6ae7698306b63072197dc602356cf42"
+                        "sha256":  "d925f4faa037d07de18f4e9d9567341e839285eef301095100b3f492b0ea2fbc"
                     },
                     {
                         "position":  21,
                         "topic":  "ui.checkbox-state-text",
-                        "sourceCommit":  "4784487bd62ea12e1e2cc7bb3faaa0699676b69c",
+                        "sourceCommit":  "5c4e70c2264e6be48661264643db11c8769ef747",
                         "subject":  "feat(gui): add checkbox state text icons",
                         "file":  "patches/ui/checkbox-state-text/0021-feat-gui-add-checkbox-state-text-icons.patch",
-                        "sha256":  "2cad1e194fa3204fe469b8ad1a9656ef212b528e37d69bc67dfbece95ad86104"
+                        "sha256":  "469ea3fc5aba6b05d2e1cc0db3fcc528efc207676447c75d58ca2348eb5980d2"
                     },
                     {
                         "position":  22,
-                        "topic":  "runtime.texture-streaming-init-order",
-                        "sourceCommit":  "185e7cb853792aaf37df3599fd84050cc7c3db65",
-                        "subject":  "fix(rendering): register streaming settings early",
-                        "file":  "patches/runtime/texture-streaming-init-order/0022-fix-rendering-register-streaming-settings-early.patch",
-                        "sha256":  "c91cf842dc51b692f511656a173727cc37e641d95aaaf71d48dbe7dad2cfaa0f"
+                        "topic":  "runtime.process-api",
+                        "sourceCommit":  "12b0231357536b6fd01ce7981655e20deb5a3914",
+                        "subject":  "fix(runtime): validate process pipe handles",
+                        "file":  "patches/runtime/process-api/0022-fix-runtime-validate-process-pipe-handles.patch",
+                        "sha256":  "559f03d607ff944a37c688e7ae660987cf93ef7cd4d8715b14a25d4ccfc941fe"
                     },
                     {
                         "position":  23,
-                        "topic":  "runtime.process-api",
-                        "sourceCommit":  "9547bd3a799cc983097b34d4d1e3a957dff88259",
-                        "subject":  "fix(runtime): validate process pipe handles",
-                        "file":  "patches/runtime/process-api/0023-fix-runtime-validate-process-pipe-handles.patch",
-                        "sha256":  "306ea73412d9fdd127dc9d4c00ba96548c130be9ebdc409ad728b9a159dd0cf7"
+                        "topic":  "animation.spine-runtime",
+                        "sourceCommit":  "f1fa4965b1b32d25bc1f620a707b366202eb715a",
+                        "subject":  "fix(spine): harden mesh rendering boundaries",
+                        "file":  "patches/animation/spine-runtime/0023-fix-spine-harden-mesh-rendering-boundaries.patch",
+                        "sha256":  "c9cd0a3972182f329e8ca8d26f2b80f3923a3bcb34ead76526e574e8600b84b7"
                     },
                     {
                         "position":  24,
-                        "topic":  "animation.spine-runtime",
-                        "sourceCommit":  "8efa32d785cbc0f6b9a911fe2d59bb4b1808b59a",
-                        "subject":  "fix(spine): harden mesh rendering boundaries",
-                        "file":  "patches/animation/spine-runtime/0024-fix-spine-harden-mesh-rendering-boundaries.patch",
-                        "sha256":  "f8895727173dc46b8e9ca719d2e158a821a0c5e197060b2fd494b00e71746af4"
+                        "topic":  "branding.main-icon",
+                        "sourceCommit":  "9ed06e63262339b628e2ca797c911f9b88146b72",
+                        "subject":  "test(pck): size bounds follow source assets",
+                        "file":  "patches/branding/main-icon/0024-test-pck-size-bounds-follow-source-assets.patch",
+                        "sha256":  "802e6d01ecf259e8a33ca5b170b0935811b7c5634eb1357604005bf68c7eccaf"
                     },
                     {
                         "position":  25,
-                        "topic":  "branding.main-icon",
-                        "sourceCommit":  "bd7e7a9b64f50d0476870eb6ce9b6dd2ebd61707",
-                        "subject":  "test(pck): size bounds follow source assets",
-                        "file":  "patches/branding/main-icon/0025-test-pck-size-bounds-follow-source-assets.patch",
-                        "sha256":  "890286df8a9523160c3bc79322d6db4a915830d1e205d0e18d03c0ad36a7d9ae"
+                        "topic":  "editor.headless-export-teardown",
+                        "sourceCommit":  "abf3c431c6ede9987436e68e02713c8473ff1109",
+                        "subject":  "fix(editor): stop work after headless teardown",
+                        "file":  "patches/editor/headless-export-teardown/0025-fix-editor-stop-work-after-headless-teardown.patch",
+                        "sha256":  "984e013c73f8ef927ec21d7e382d11bcd807aedf7d3177b8cc70a40ae3e2d13d"
                     },
                     {
                         "position":  26,
-                        "topic":  "editor.headless-export-teardown",
-                        "sourceCommit":  "1bdb7cb56ce4a3e6c86cf1cacc0b48a58984456b",
-                        "subject":  "fix(editor): stop work after headless teardown",
-                        "file":  "patches/editor/headless-export-teardown/0026-fix-editor-stop-work-after-headless-teardown.patch",
-                        "sha256":  "73e74e280c80e5e3f0ccfc6c4680b910139384f089427cf42fb46b1b0237d1ed"
+                        "topic":  "editor.legacy-main-screen-dock-cleanup",
+                        "sourceCommit":  "e09c414f7d220da247117f2cb28da8cbef732414",
+                        "subject":  "fix(editor): release legacy main screen docks",
+                        "file":  "patches/editor/legacy-main-screen-dock-cleanup/0026-fix-editor-release-legacy-main-screen-docks.patch",
+                        "sha256":  "f5094e1100f5ce944b71699b66afbb4a24489589eea091a9b5c6840d9f26ecbe"
                     },
                     {
                         "position":  27,
-                        "topic":  "editor.legacy-main-screen-dock-cleanup",
-                        "sourceCommit":  "32782728a746648f5d5d2a52d4d8bdb044049057",
-                        "subject":  "fix(editor): release legacy main screen docks",
-                        "file":  "patches/editor/legacy-main-screen-dock-cleanup/0027-fix-editor-release-legacy-main-screen-docks.patch",
-                        "sha256":  "20ada3cc907e536150dd92b919ad383facde6d9ed935bb39fde0a91612e5c69f"
+                        "topic":  "runtime.process-api",
+                        "sourceCommit":  "04e87c72f0ba1e1744e4aeddcdae0ac9b601cb2d",
+                        "subject":  "fix(runtime): release Process OS resources",
+                        "file":  "patches/runtime/process-api/0027-fix-runtime-release-Process-OS-resources.patch",
+                        "sha256":  "a15b043e38f70a68456e3758e14d07611d88a2dcec53877329160ced2b82b40c"
                     },
                     {
                         "position":  28,
-                        "topic":  "runtime.process-api",
-                        "sourceCommit":  "5a169d77aa8095aa029c5ad46c1e9aec4f994c0c",
-                        "subject":  "fix(runtime): release Process OS resources",
-                        "file":  "patches/runtime/process-api/0028-fix-runtime-release-Process-OS-resources.patch",
-                        "sha256":  "d8ab308801cff125a7bbca4e344a57d9bbf2c53e3d90312250bf35be02aed0a4"
+                        "topic":  "rendering.material-post-light",
+                        "sourceCommit":  "c70a736a54b4ca587e537e53a492ea98cad1d2c7",
+                        "subject":  "feat(rendering): add material HDR post-light",
+                        "file":  "patches/rendering/material-post-light/0028-feat-rendering-add-material-HDR-post-light.patch",
+                        "sha256":  "7b4fb28ee9420f1e945de011ec53fc16499aef02050516f5d2262689f1dbf72a"
                     },
                     {
                         "position":  29,
                         "topic":  "rendering.material-post-light",
-                        "sourceCommit":  "a3df8f896a01b20bdb03660536e3cfcd162b677b",
-                        "subject":  "feat(rendering): add material HDR post-light",
-                        "file":  "patches/rendering/material-post-light/0029-feat-rendering-add-material-HDR-post-light.patch",
-                        "sha256":  "fae727242b33a6dd93ec30c15f60011ad8ded503b600f24143d9c1328df3e49c"
+                        "sourceCommit":  "774c6fd53a268d9c8df6cb49d3205119e4e2a9ee",
+                        "subject":  "fix(rendering): parse post-light in headless import",
+                        "file":  "patches/rendering/material-post-light/0029-fix-rendering-parse-post-light-in-headless-import.patch",
+                        "sha256":  "677ea2715dfb3fd99cf1607bb729223ec3d9c1cfebe51301dcd8c0111aacdbd5"
                     },
                     {
                         "position":  30,
-                        "topic":  "rendering.material-post-light",
-                        "sourceCommit":  "217e432c3729fdf64f16e578db3f6600d067e3e6",
-                        "subject":  "fix(rendering): parse post-light in headless import",
-                        "file":  "patches/rendering/material-post-light/0030-fix-rendering-parse-post-light-in-headless-import.patch",
-                        "sha256":  "2554cee6b8e3333d747bb56f18ebceb5392d286b2baa2b117c918d46052f9b87"
+                        "topic":  "geometry.triangle-mesh-build",
+                        "sourceCommit":  "deb4eac24eb7bb8579d1fd1febf83965de871f46",
+                        "subject":  "perf(geometry): trim BVH build allocation",
+                        "file":  "patches/geometry/triangle-mesh-build/0030-perf-geometry-trim-BVH-build-allocation.patch",
+                        "sha256":  "00fb2a542c72fcbfe40f37cc6a5cfa5e028b8bd2fdbf8309c6f6baf63520e726"
                     },
                     {
                         "position":  31,
-                        "topic":  "geometry.triangle-mesh-build",
-                        "sourceCommit":  "e03b4863d6fe22b71284c59a7fdfc44f89447e93",
-                        "subject":  "perf(geometry): trim BVH build allocation",
-                        "file":  "patches/geometry/triangle-mesh-build/0031-perf-geometry-trim-BVH-build-allocation.patch",
-                        "sha256":  "01c267ef823d2ac6a485e220c1f65d4750fca91d745f97b7295e1066af905eb0"
+                        "topic":  "geometry.triangle-mesh-refit",
+                        "sourceCommit":  "54b8bf684f0d66de2577604c0f9fc9e1a026ca6e",
+                        "subject":  "feat(geometry): add opt-in triangle BVH refit",
+                        "file":  "patches/geometry/triangle-mesh-refit/0031-feat-geometry-add-opt-in-triangle-BVH-refit.patch",
+                        "sha256":  "9273c19a16336564bd35793ccffc4fe879f835c99bcb005084e0d6d8cd716750"
                     },
                     {
                         "position":  32,
                         "topic":  "geometry.triangle-mesh-refit",
-                        "sourceCommit":  "58a8c0461eba95957a2fe6919b6053d449455b12",
-                        "subject":  "feat(geometry): add opt-in triangle BVH refit",
-                        "file":  "patches/geometry/triangle-mesh-refit/0032-feat-geometry-add-opt-in-triangle-BVH-refit.patch",
-                        "sha256":  "a98ba415691de9d509c89b1090510b7d5459fddb84b2c0b338854848073eb80c"
+                        "sourceCommit":  "9f61f9e095088b45f95ab3bdc5ac06dee96c935e",
+                        "subject":  "perf(geometry): bridge indexed BVH updates",
+                        "file":  "patches/geometry/triangle-mesh-refit/0032-perf-geometry-bridge-indexed-BVH-updates.patch",
+                        "sha256":  "e7799a5e5afae8b146b267b88466754de1c259a35dc62b2cad11b1ca8c4fd509"
                     },
                     {
                         "position":  33,
-                        "topic":  "geometry.triangle-mesh-refit",
-                        "sourceCommit":  "e754fdf2057204ed5f18ba274d5d42155313a4af",
-                        "subject":  "perf(geometry): bridge indexed BVH updates",
-                        "file":  "patches/geometry/triangle-mesh-refit/0033-perf-geometry-bridge-indexed-BVH-updates.patch",
-                        "sha256":  "726a26d6a078197ba077aef7de5e26051611667684ed31180cc88a04703baee5"
+                        "topic":  "rendering.unjittered-projection",
+                        "sourceCommit":  "2ace8ed19bec2b513c85dd3031707812d6171b6e",
+                        "subject":  "feat(rendering): expose unjittered projection",
+                        "file":  "patches/rendering/unjittered-projection/0033-feat-rendering-expose-unjittered-projection.patch",
+                        "sha256":  "3e9d3b7b27e784262cff1db8d9c744ad60757760579f2c575fa28fb1c26f7e90"
                     },
                     {
                         "position":  34,
-                        "topic":  "rendering.unjittered-projection",
-                        "sourceCommit":  "2bf45c9e3efd909e3a28cf23a3fdc05e4ef6da79",
-                        "subject":  "feat(rendering): expose unjittered projection",
-                        "file":  "patches/rendering/unjittered-projection/0034-feat-rendering-expose-unjittered-projection.patch",
-                        "sha256":  "d3d00d16fdeb506abe7ed656381a77d3e73d9303db7560231b15808a40219cc4"
+                        "topic":  "geometry.surface-decode",
+                        "sourceCommit":  "8de2fcf5e7c0eb7ae6cf69fa6957117d5fa7cb79",
+                        "subject":  "perf(rendering): add geometry-only surface decode",
+                        "file":  "patches/geometry/surface-decode/0034-perf-rendering-add-geometry-only-surface-decode.patch",
+                        "sha256":  "e839423440e3995ec7e3a6aeaaaf897ccd86d8b3d991a91b757bee3a2546aac6"
                     },
                     {
                         "position":  35,
-                        "topic":  "geometry.surface-decode",
-                        "sourceCommit":  "92a900353e4d40e45747a7b621c437b3612a3249",
-                        "subject":  "perf(rendering): add geometry-only surface decode",
-                        "file":  "patches/geometry/surface-decode/0035-perf-rendering-add-geometry-only-surface-decode.patch",
-                        "sha256":  "4d5cd4d9d6e59d0b3c445598861f92cf67d47146d01035c3e42ac03d9e86ea58"
+                        "topic":  "geometry.triangle-mesh-refit",
+                        "sourceCommit":  "3f5119256726a6ef495a56362c601a48850a3e5d",
+                        "subject":  "perf(geometry): stream indexed BVH construction",
+                        "file":  "patches/geometry/triangle-mesh-refit/0035-perf-geometry-stream-indexed-BVH-construction.patch",
+                        "sha256":  "90e0ab9bd8dfc0005de4598da59aceadb07984b9c9419e866e9e37b904f30d29"
                     },
                     {
                         "position":  36,
-                        "topic":  "geometry.triangle-mesh-refit",
-                        "sourceCommit":  "8f0a23cc7f45517afd94e000f1bebb20d8e40a10",
-                        "subject":  "perf(geometry): stream indexed BVH construction",
-                        "file":  "patches/geometry/triangle-mesh-refit/0036-perf-geometry-stream-indexed-BVH-construction.patch",
-                        "sha256":  "d9033b186aa3af1e5555a5d61ca7e549ed10df3d8b1aea9d1c4c75b9efb9e45d"
+                        "topic":  "rendering.viewport-parent-order",
+                        "sourceCommit":  "3440df103b0eca60ca75ba58382ed43ec7de7314",
+                        "subject":  "fix(rendering): refresh viewport parent order",
+                        "file":  "patches/rendering/viewport-parent-order/0036-fix-rendering-refresh-viewport-parent-order.patch",
+                        "sha256":  "70ef0f7531b19d950bd5c673793a46ad5dcad31468062d40921b73c7d1034d6e"
                     },
                     {
                         "position":  37,
-                        "topic":  "rendering.viewport-parent-order",
-                        "sourceCommit":  "efd51f18533286b5e87a301dba309b34faa283da",
-                        "subject":  "fix(rendering): refresh viewport parent order",
-                        "file":  "patches/rendering/viewport-parent-order/0037-fix-rendering-refresh-viewport-parent-order.patch",
-                        "sha256":  "aa7eadb8e0f9a3c094b517a55eb5998edcbd02029e4e54bc66995209be22b5ee"
+                        "topic":  "rendering.ssr-reprojection-boundary",
+                        "sourceCommit":  "4ebafdf00393c34c988c50808819125ad1488400",
+                        "subject":  "fix(rendering): reject invalid SSR reprojection",
+                        "file":  "patches/rendering/ssr-reprojection-boundary/0037-fix-rendering-reject-invalid-SSR-reprojection.patch",
+                        "sha256":  "9b4e2fedecdcf6e54767aa4983bb59fab734b6e8e133ad537114aa6327130d37"
                     },
                     {
                         "position":  38,
-                        "topic":  "rendering.ssr-reprojection-boundary",
-                        "sourceCommit":  "82139fbd3ff552e350b0693a3fb1d199bb1de76f",
-                        "subject":  "fix(rendering): reject invalid SSR reprojection",
-                        "file":  "patches/rendering/ssr-reprojection-boundary/0038-fix-rendering-reject-invalid-SSR-reprojection.patch",
-                        "sha256":  "fb50e06371787f0a6e4a3878e776d32d5a5bd92f2899466b76d8dfac870fffab"
+                        "topic":  "ui.dynamic-color-theme",
+                        "sourceCommit":  "bd8147a6d96e8d728d3261c351dfac8e58e8a2d3",
+                        "subject":  "fix(scene): serialize dynamic theme overrides",
+                        "file":  "patches/ui/dynamic-color-theme/0038-fix-scene-serialize-dynamic-theme-overrides.patch",
+                        "sha256":  "72c69e862e6f84211f2a9ab24f133a22f0ab6dd1af68852df7b0ae321f0c4200"
                     },
                     {
                         "position":  39,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "f6d044870a446dff4e808786a9c38dfc2665ad29",
-                        "subject":  "fix(scene): serialize dynamic theme overrides",
-                        "file":  "patches/ui/dynamic-color-theme/0039-fix-scene-serialize-dynamic-theme-overrides.patch",
-                        "sha256":  "6cafa95a5f2b16f661ad572b69d82995d70b0bd31a461a38e7b86f953823c878"
+                        "sourceCommit":  "fcb27849e8a40585e082ae922c82c7a1c0b82dac",
+                        "subject":  "fix(scene): align dynamic color presence",
+                        "file":  "patches/ui/dynamic-color-theme/0039-fix-scene-align-dynamic-color-presence.patch",
+                        "sha256":  "83f5ae7433f06d0baf129e69eea942462ec192c5db7a527a51a6b6a374aaa2c4"
                     },
                     {
                         "position":  40,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "ca1c8c746b43d0fb75859cfa8258d3ba05e526a2",
-                        "subject":  "fix(scene): align dynamic color presence",
-                        "file":  "patches/ui/dynamic-color-theme/0040-fix-scene-align-dynamic-color-presence.patch",
-                        "sha256":  "bc12238f67508776720aa3dfb9eafef4b390e9a1c1d1b0caa3f398d87037c88e"
+                        "sourceCommit":  "0f9903d9cab3c62bc80dcdd57f01303beafee146",
+                        "subject":  "fix(editor): preserve raw color schemes",
+                        "file":  "patches/ui/dynamic-color-theme/0040-fix-editor-preserve-raw-color-schemes.patch",
+                        "sha256":  "cfb911b04c34c2310a35aacc53fe5ae85f67a96dd8678cccab620b13ef473a35"
                     },
                     {
                         "position":  41,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "9201bb16cc41e87fa0aedcc8de7d2dac15042bf0",
-                        "subject":  "fix(editor): preserve raw color schemes",
-                        "file":  "patches/ui/dynamic-color-theme/0041-fix-editor-preserve-raw-color-schemes.patch",
-                        "sha256":  "053dfc0e4b160ad62a9a27d4fdf731f4b90089b5d9fef62b6b608f48c4310da0"
+                        "sourceCommit":  "6a4ceab5dacdf2404a0a2f04d7d7d8bde9af0b46",
+                        "subject":  "fix(color-scheme): refresh on texture change",
+                        "file":  "patches/ui/dynamic-color-theme/0041-fix-color-scheme-refresh-on-texture-change.patch",
+                        "sha256":  "5b7a2b78ec7d3d39a441cf2537ca3f255d20a63b7f742694eb89d7f528164b68"
                     },
                     {
                         "position":  42,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "546dcc0d0d8a8584bd16b5e26bc6f332c1769ee0",
-                        "subject":  "fix(color-scheme): refresh on texture change",
-                        "file":  "patches/ui/dynamic-color-theme/0042-fix-color-scheme-refresh-on-texture-change.patch",
-                        "sha256":  "2476e258f98cc5f4b946093548548c8585f85c0681a57557f1cf2bd5d1180567"
+                        "sourceCommit":  "2d37f67ef69f22def3de79dd20dfea617e17a675",
+                        "subject":  "fix(theme): align dynamic color consumer keys",
+                        "file":  "patches/ui/dynamic-color-theme/0042-fix-theme-align-dynamic-color-consumer-keys.patch",
+                        "sha256":  "cd2da415fd0b7cde349cabb83842d948727f474bdaf0cc9f7eb94c1af99f7c64"
                     },
                     {
                         "position":  43,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "aaaf4ad6d40b1be1d5bf514a7159ab3b03379292",
-                        "subject":  "fix(theme): align dynamic color consumer keys",
-                        "file":  "patches/ui/dynamic-color-theme/0043-fix-theme-align-dynamic-color-consumer-keys.patch",
-                        "sha256":  "92ef7a81fdff48f4668bb5c00b7537de181a287a3cd1d7795994a1a9501a824c"
+                        "sourceCommit":  "d1eee97e44de52c10e9f3e42ac7b59740c88cea7",
+                        "subject":  "fix(color-rect): honor node color schemes",
+                        "file":  "patches/ui/dynamic-color-theme/0043-fix-color-rect-honor-node-color-schemes.patch",
+                        "sha256":  "6afa7aab314365532444a1ec949f3a9521ecf2c3a0f34921990257cf753e09d8"
                     },
                     {
                         "position":  44,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "23f91b9ea521741148ccfeedeee878a686ecfec6",
-                        "subject":  "fix(color-rect): honor node color schemes",
-                        "file":  "patches/ui/dynamic-color-theme/0044-fix-color-rect-honor-node-color-schemes.patch",
-                        "sha256":  "bdeff8fa072f87d419535e1573fe15b8374162d1ff06fae6f872835a62365473"
+                        "sourceCommit":  "545766151f7f908a838df577d81da124ca6ca0e2",
+                        "subject":  "feat(theme): add dynamic metadata for controls",
+                        "file":  "patches/ui/dynamic-color-theme/0044-feat-theme-add-dynamic-metadata-for-controls.patch",
+                        "sha256":  "7ca7870d213fff0f6f2600c01a647a0e3a8970117215d7fe0c2dd0a9c4b059fc"
                     },
                     {
                         "position":  45,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "c9f1d128bfa52e0e01cf4c85b2f5ab014d4da5ad",
-                        "subject":  "feat(theme): add dynamic metadata for controls",
-                        "file":  "patches/ui/dynamic-color-theme/0045-feat-theme-add-dynamic-metadata-for-controls.patch",
-                        "sha256":  "e47cb98913ff81675f2d0b5c350f8d07f7394fad9a0962cf9e92ab53405561ef"
+                        "sourceCommit":  "16673658ebd05f01e6846e86654c9c17b471aca9",
+                        "subject":  "perf(color-scheme): cache extracted texture colors",
+                        "file":  "patches/ui/dynamic-color-theme/0045-perf-color-scheme-cache-extracted-texture-colors.patch",
+                        "sha256":  "bb963fc8a3c195ea14af653e3e412a4ab7e355a8245a3b9d4896d8e13a470303"
                     },
                     {
                         "position":  46,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "433baf6a8a9b41afd11e5472de82d508735ca55f",
-                        "subject":  "perf(color-scheme): cache extracted texture colors",
-                        "file":  "patches/ui/dynamic-color-theme/0046-perf-color-scheme-cache-extracted-texture-colors.patch",
-                        "sha256":  "955c7dbf25e64a3862e41c57acb84e0060e3d88443f4717258030e85e3d34946"
+                        "sourceCommit":  "b1149875d086fc9e2af01e26e827cc5d8f3d7020",
+                        "subject":  "perf(scene): cache dynamic theme color reads",
+                        "file":  "patches/ui/dynamic-color-theme/0046-perf-scene-cache-dynamic-theme-color-reads.patch",
+                        "sha256":  "aeb2cbdad7bcac89af6ba42c5c49eb6c76a554f49357d360c803e6e57b293d04"
                     },
                     {
                         "position":  47,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "d714fd8505126787a2d4573442b2c69f7def8d94",
-                        "subject":  "perf(scene): cache dynamic theme color reads",
-                        "file":  "patches/ui/dynamic-color-theme/0047-perf-scene-cache-dynamic-theme-color-reads.patch",
-                        "sha256":  "74c0b3f1bfde8f88ffb356b39393fefe4cdde8b4de1e75fb2273c59dd404f548"
+                        "sourceCommit":  "76fd70581f0479a95fa6dbb3144c6f84d4c1441f",
+                        "subject":  "perf(scene): avoid static stylebox copies",
+                        "file":  "patches/ui/dynamic-color-theme/0047-perf-scene-avoid-static-stylebox-copies.patch",
+                        "sha256":  "f9bcdcb3c66353ed4bfcf7d785346ee40b680ef01108d6f79b8943fda13a9d4e"
                     },
                     {
                         "position":  48,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "aa455d616fceaa58a0bce5f49cdce40a1b67d91c",
-                        "subject":  "perf(scene): avoid static stylebox copies",
-                        "file":  "patches/ui/dynamic-color-theme/0048-perf-scene-avoid-static-stylebox-copies.patch",
-                        "sha256":  "dbe31ef60f61588583a882d8caaa1333ccbbfec379f5461a01ecc0ede6f7bb9a"
+                        "sourceCommit":  "c7832dc263056be55ed4368bd184a2c160609a1d",
+                        "subject":  "fix(color-scheme): validate inputs and fallback",
+                        "file":  "patches/ui/dynamic-color-theme/0048-fix-color-scheme-validate-inputs-and-fallback.patch",
+                        "sha256":  "52c64200f5271cac6be2116d483f74dc71fee7398bdbc81785aad0f0dca3a551"
                     },
                     {
                         "position":  49,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "fa1f59ee6e7d6fd925176b70c82effdf5dcb2f94",
-                        "subject":  "fix(color-scheme): validate inputs and fallback",
-                        "file":  "patches/ui/dynamic-color-theme/0049-fix-color-scheme-validate-inputs-and-fallback.patch",
-                        "sha256":  "a9ae7a9e29b36cecc98322f486930725e4ce3607c7fe39d3e858c44cbe4da92a"
+                        "sourceCommit":  "85e2299ffd2748bbdd2e956dbae78753a963cdd5",
+                        "subject":  "fix(theme): publish type helper changes",
+                        "file":  "patches/ui/dynamic-color-theme/0049-fix-theme-publish-type-helper-changes.patch",
+                        "sha256":  "3c2de8c0336f8fc0d9fb8c933f18587cf568c0ec079a118e96ed970876453c28"
                     },
                     {
                         "position":  50,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "d4119c87afc83ab7a030abe15696b2b50317a774",
-                        "subject":  "fix(theme): publish type helper changes",
-                        "file":  "patches/ui/dynamic-color-theme/0050-fix-theme-publish-type-helper-changes.patch",
-                        "sha256":  "ab8ba1a8065df74c2cc8d1faddd8e616275018db087db6277b5f10e1af950854"
+                        "sourceCommit":  "3bdf88f6c6be66a9e12e15ee2b257b197251dd84",
+                        "subject":  "build: require color scheme for theme system",
+                        "file":  "patches/ui/dynamic-color-theme/0050-build-require-color-scheme-for-theme-system.patch",
+                        "sha256":  "ff7cb89011ee1287beb1f7d3310048901e8872cf19d75645b93b5bb991206d77"
                     },
                     {
                         "position":  51,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "b26f8f95fdfd0f930bd8023308a9da286a915454",
-                        "subject":  "build: require color scheme for theme system",
-                        "file":  "patches/ui/dynamic-color-theme/0051-build-require-color-scheme-for-theme-system.patch",
-                        "sha256":  "a5f628c10d386a462ae11d97db90ab07f003209a6b4cd113559bd622e619eeb2"
+                        "sourceCommit":  "d68f3b04b2f100dfda9e2f7abad8001633892d52",
+                        "subject":  "fix(theme): sync editor color scheme darkness",
+                        "file":  "patches/ui/dynamic-color-theme/0051-fix-theme-sync-editor-color-scheme-darkness.patch",
+                        "sha256":  "f8c818bcafa6561a3dd7300c52792a6e42bfd5d7e06145536832c499728422c9"
                     },
                     {
                         "position":  52,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "81a9a0403e3daaa0ccb1a39f6208c70bae2732c4",
-                        "subject":  "fix(theme): sync editor color scheme darkness",
-                        "file":  "patches/ui/dynamic-color-theme/0052-fix-theme-sync-editor-color-scheme-darkness.patch",
-                        "sha256":  "4f997f7c31ef25063dff45a243329f6f12fa892ec2e5462d83ce223e6aa12fab"
+                        "sourceCommit":  "0f4eff38c1b3b01f74abf65ab2ed604b220e1020",
+                        "subject":  "fix(theme): isolate editor static colors",
+                        "file":  "patches/ui/dynamic-color-theme/0052-fix-theme-isolate-editor-static-colors.patch",
+                        "sha256":  "54d42e2ba21327e504802b4d81e7aa500663e4bb9bb4a5fbfa015de316cc7769"
                     },
                     {
                         "position":  53,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "bb8d63e4f51c983fc97ba2919b53dfdf804a4090",
-                        "subject":  "fix(theme): isolate editor static colors",
-                        "file":  "patches/ui/dynamic-color-theme/0053-fix-theme-isolate-editor-static-colors.patch",
-                        "sha256":  "79a9d89c5f9ebcb543283c876414f757bbfad9403787f8ef064c2762aedd6272"
+                        "sourceCommit":  "6983bddecfd435a07c1470c61b620bf92b55a135",
+                        "subject":  "fix(theme): disable dynamic roles in editor",
+                        "file":  "patches/ui/dynamic-color-theme/0053-fix-theme-disable-dynamic-roles-in-editor.patch",
+                        "sha256":  "3b52179bd459b746c699e24aa73680d601b4a65531bab8fd8ec9e7b2892c3055"
                     },
                     {
                         "position":  54,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "8b10369654c62bc870cd55f46b3cf0d3afabba24",
-                        "subject":  "fix(theme): disable dynamic roles in editor",
-                        "file":  "patches/ui/dynamic-color-theme/0054-fix-theme-disable-dynamic-roles-in-editor.patch",
-                        "sha256":  "a9c2218ce0a5b7a146ccfeb6c0d2e04466ce97416e250d9e44a5573a5fac71d4"
+                        "sourceCommit":  "dab7b2400cc31542ab751062aa8794ce511a691f",
+                        "subject":  "fix(theme): isolate editor default theme metadata",
+                        "file":  "patches/ui/dynamic-color-theme/0054-fix-theme-isolate-editor-default-theme-metadata.patch",
+                        "sha256":  "a860591428e12b4f294f97140334dc4b3a786936bafe95095dd7df418f559bf2"
                     },
                     {
                         "position":  55,
                         "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "b9994072dc30cadec319b48791feaedbbd7b2df5",
-                        "subject":  "fix(theme): isolate editor default theme metadata",
-                        "file":  "patches/ui/dynamic-color-theme/0055-fix-theme-isolate-editor-default-theme-metadata.patch",
-                        "sha256":  "99753e92d7ae39dffe29852f68bd4627e180f9a551c19c8d19f8a0f7f8e6a316"
+                        "sourceCommit":  "476eb7e2bfe2315b18491427ab81abb647a3c224",
+                        "subject":  "fix(theme): keep editor dynamic metadata available",
+                        "file":  "patches/ui/dynamic-color-theme/0055-fix-theme-keep-editor-dynamic-metadata-available.patch",
+                        "sha256":  "6c39dfe11c4aa60711b6cce134e863d4864826abb579122316549c9da4471daf"
                     },
                     {
                         "position":  56,
-                        "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "7585ab90e52b1b5c3c13908b492b1fcb35c5c571",
-                        "subject":  "fix(theme): keep editor dynamic metadata available",
-                        "file":  "patches/ui/dynamic-color-theme/0056-fix-theme-keep-editor-dynamic-metadata-available.patch",
-                        "sha256":  "131db59843cc56da37e42e419ee28d5bd233a066dc176f97e57b0fc8ccc5cd9d"
+                        "topic":  "scripting.gdscript-helper",
+                        "sourceCommit":  "3ef175453ef6acfe5751c1932ec741d3b6ca7ecf",
+                        "subject":  "fix(gdscript): retain helper APIs after editor language split",
+                        "file":  "patches/scripting/gdscript-helper/0056-fix-gdscript-retain-helper-APIs-after-editor-languag.patch",
+                        "sha256":  "bcc84ff36efbae082f1aec7dfd87d4a9099d937c17aa0e6329aebec8c724fe8d"
                     },
                     {
                         "position":  57,
-                        "topic":  "scripting.gdscript-helper",
-                        "sourceCommit":  "c2b50b21a6594cde1338f4cf4c1478da8a6f2a9f",
-                        "subject":  "fix(gdscript): retain helper APIs after editor language split",
-                        "file":  "patches/scripting/gdscript-helper/0057-fix-gdscript-retain-helper-APIs-after-editor-languag.patch",
-                        "sha256":  "a22c6347d2869d7805db96a221dff5233f49c100bb18d735945a28f26b80f683"
+                        "topic":  "ui.theme-string-items",
+                        "sourceCommit":  "96ca91b54acab5f5df89b9feaffbfd6f6fb031e9",
+                        "subject":  "test(theme): cover sound and personal theme type coexistence",
+                        "file":  "patches/ui/theme-string-items/0057-test-theme-cover-sound-and-personal-theme-type-coexi.patch",
+                        "sha256":  "1847efb6987614d0957155efd541580e8acc3ebef98c14af30e79750cc97a7c5"
                     },
                     {
                         "position":  58,
-                        "topic":  "ui.theme-string-items",
-                        "sourceCommit":  "95563bfd3385515f035dce47ed806af3acfce3ff",
-                        "subject":  "test(theme): cover sound and personal theme type coexistence",
-                        "file":  "patches/ui/theme-string-items/0058-test-theme-cover-sound-and-personal-theme-type-coexi.patch",
-                        "sha256":  "5c0ada2468bc2b86b9d0a668dc1e4aed5c801f8ba5d42079daafe395405ce377"
+                        "topic":  "ui.dynamic-color-theme",
+                        "sourceCommit":  "e1b0fe9542d9316afc22d3f8ee68015cea7766c5",
+                        "subject":  "fix(theme): avoid shadowing the upstream CanvasItem window member",
+                        "file":  "patches/ui/dynamic-color-theme/0058-fix-theme-avoid-shadowing-the-upstream-CanvasItem-wi.patch",
+                        "sha256":  "68e9c7dee42606ac03ca9875224ed03c41c37432efde0d3a935b8f79eaa20ab7"
                     },
                     {
                         "position":  59,
-                        "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "727826abceea0e3c1ee2050643eb61dba8bfdcd7",
-                        "subject":  "fix(theme): avoid shadowing the upstream CanvasItem window member",
-                        "file":  "patches/ui/dynamic-color-theme/0059-fix-theme-avoid-shadowing-the-upstream-CanvasItem-wi.patch",
-                        "sha256":  "ad432aa06c915c4d3f42a245939c56b198d7e8021a1e59d43d450c47b8a0a7ca"
+                        "topic":  "scripting.gdscript-helper",
+                        "sourceCommit":  "1a3256571de30f92900e7e87670fd7073c31ccb4",
+                        "subject":  "fix(gdscript): use the initialized upstream analysis service",
+                        "file":  "patches/scripting/gdscript-helper/0059-fix-gdscript-use-the-initialized-upstream-analysis-s.patch",
+                        "sha256":  "9399abd3e0f40598589bdf37a2f6402841e1fb204053e5645665f55399b314e3"
                     },
                     {
                         "position":  60,
-                        "topic":  "scripting.gdscript-helper",
-                        "sourceCommit":  "88fe05c380c1c7d4977dc8bd3d96eca8d69cd960",
-                        "subject":  "fix(gdscript): use the initialized upstream analysis service",
-                        "file":  "patches/scripting/gdscript-helper/0060-fix-gdscript-use-the-initialized-upstream-analysis-s.patch",
-                        "sha256":  "c359621e3ccfd2039569c5d9a4b8f911bb008cd43a25344fce135b6520bfc2d4"
+                        "topic":  "ui.dynamic-color-theme",
+                        "sourceCommit":  "ff15cac63989c22b3786483f4f205d957071594e",
+                        "subject":  "fix(editor): prevent theme preview layout feedback",
+                        "file":  "patches/ui/dynamic-color-theme/0060-fix-editor-prevent-theme-preview-layout-feedback.patch",
+                        "sha256":  "24f6a7eea00a45e3759d22fcb16d9f43d25ee4ac6f7f2994a398a65fa46e6bdb"
                     },
                     {
                         "position":  61,
-                        "topic":  "ui.dynamic-color-theme",
-                        "sourceCommit":  "aa99fb9b9e029fb7406c8521bc00efe4565cdf6f",
-                        "subject":  "fix(editor): prevent theme preview layout feedback",
-                        "file":  "patches/ui/dynamic-color-theme/0061-fix-editor-prevent-theme-preview-layout-feedback.patch",
-                        "sha256":  "45897b82a24215d7d1f764bdecdc2846ed394aff0a1293142d1f7c02660475b2"
+                        "topic":  "ui.color-role-transform",
+                        "sourceCommit":  "4af807a0b1388881b40b4abe89f3bc2e0d4ecde6",
+                        "subject":  "fix(theme): reject indirect color transform cycles",
+                        "file":  "patches/ui/color-role-transform/0061-fix-theme-reject-indirect-color-transform-cycles.patch",
+                        "sha256":  "b4602045d52204d05a745f1d656c2360b95d0fcf4c9a6de166cb787783a5991a"
+                    },
+                    {
+                        "position":  62,
+                        "topic":  "runtime.process-api",
+                        "sourceCommit":  "1fedda3b467ceebfe278e29e0bbff13eb32e3977",
+                        "subject":  "fix(runtime): preserve streamed UTF-8 and CRLF boundaries",
+                        "file":  "patches/runtime/process-api/0062-fix-runtime-preserve-streamed-UTF-8-and-CRLF-boundar.patch",
+                        "sha256":  "3215eb0f61564867f05e281c5879f94e87255d6d6c089f41eecc5738aeaad700"
+                    },
+                    {
+                        "position":  63,
+                        "topic":  "media.gif-support",
+                        "sourceCommit":  "7d2d0a3bb293b18a29e7dda162299e846f9d1bc8",
+                        "subject":  "fix(gif): normalize mipmaps and bound import decoding",
+                        "file":  "patches/media/gif-support/0063-fix-gif-normalize-mipmaps-and-bound-import-decoding.patch",
+                        "sha256":  "45274e290cb402d8e5b23d0cc9606410f6f9b1f2c1668f549657781a9a287c08"
+                    },
+                    {
+                        "position":  64,
+                        "topic":  "media.gif-streaming-exporter",
+                        "sourceCommit":  "fd9e0810b2c8c76c75b048bb2959561b545fc435",
+                        "subject":  "fix(gif): validate frame preparation and append results",
+                        "file":  "patches/media/gif-streaming-exporter/0064-fix-gif-validate-frame-preparation-and-append-result.patch",
+                        "sha256":  "12b8988375f7f9af29a655a6e25057be1f999e82658258502f31b92ca5486836"
+                    },
+                    {
+                        "position":  65,
+                        "topic":  "scripting.script-documentation-api",
+                        "sourceCommit":  "8ae4b7dd215b987993dfa2d3aaa4caf12eaf6cee",
+                        "subject":  "fix(scripting): expose argument enumeration metadata",
+                        "file":  "patches/scripting/script-documentation-api/0065-fix-scripting-expose-argument-enumeration-metadata.patch",
+                        "sha256":  "6b5778736d3e4610ee5e372c0817e63af70d0d5e95364681f8cd25bd3ea77dfa"
+                    },
+                    {
+                        "position":  66,
+                        "topic":  "animation.spine-runtime",
+                        "sourceCommit":  "919f0283ee110fa66c31f468c1a8112a0cbd7bf7",
+                        "subject":  "fix(spine): include float limits for Linux templates",
+                        "file":  "patches/animation/spine-runtime/0066-fix-spine-include-float-limits-for-Linux-templates.patch",
+                        "sha256":  "575e371e5e11d2836931428abf46c38abd917eb8ab44d1840d8a7d595405b719"
                     }
                 ],
     "historyBundle":  {
                           "file":  "personal-history.bundle",
-                          "sha256":  "cfa042a9bc74fffef60f8835bc9f417e38470d952d56c57ba337d1970208e34b"
+                          "sha256":  "c5cc46b1ca783816312e663e61daa490a471bd5477b9bebb6695722afd97ec85"
                       }
 }

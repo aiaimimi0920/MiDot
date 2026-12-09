@@ -29,8 +29,9 @@ resources without requiring application-side GIF decoding.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `7b94a4dde1f74c946acc0249b9fedfc32a980ab7`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `media.gif-support` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

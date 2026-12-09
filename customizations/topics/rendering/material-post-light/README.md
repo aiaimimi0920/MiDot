@@ -81,7 +81,7 @@ and broader screen-space effects remain separate release gates.
 
 ## Isolated build recipe
 
-Use the workspace's isolated SCons 4.8.1 environment. Keep validated `export/`
+Use the workspace's isolated SCons 4.8.1 environment. Keep validated Release/MiDot
 artifacts untouched. The same flags apply to editor/template_debug/template_release:
 
 ```text
@@ -95,7 +95,8 @@ matched template type in a build manifest before promoting any executable.
 
 ## Headless import follow-up
 
-Commit `c42de04a0fbe5a2ca34f705c9712f90b0289bacd` registers the post-light
+The headless follow-up in this topic (see current sourceCommit entries in
+`customizations/stack.lock.json`) registers the post-light
 entry point in Dummy material storage for uniform discovery. Dummy emits no GPU
 output; this does not enable the stage on Mobile or Compatibility. Without this
 registration, strict headless imports and exports rejected otherwise valid

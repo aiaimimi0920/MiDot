@@ -23,8 +23,9 @@ manually reproduce three coordinated shadow layers.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `6a22295cc77c619d44f8e248c4dbe5708b3773ab`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.stylebox-elevation` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

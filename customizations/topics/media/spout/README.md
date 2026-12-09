@@ -30,8 +30,9 @@ GPU texture output with compatible desktop applications.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `3a33e14f21a1127b8dbd104786883b8b113938da`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `media.spout` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

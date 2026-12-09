@@ -22,8 +22,9 @@ Allow Material-style interaction overlays to be drawn independently of the base
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `e3ac8905e66965a049dcfc19fb775e1d66091cda`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.button-state-layers` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

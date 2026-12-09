@@ -27,8 +27,9 @@ font.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `92f3590173207c59347d2a38b0d6c1b85018f254`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.custom-icon-font` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

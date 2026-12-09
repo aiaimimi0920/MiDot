@@ -23,8 +23,9 @@ testing for stretched or tiled button textures.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `5dd62618b83d4733ed52354b8bba8d75cf7e4b89`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.texture-button-hit-test-api` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

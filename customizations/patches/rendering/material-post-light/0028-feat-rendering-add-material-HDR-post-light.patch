@@ -1,0 +1,273 @@
+From c70a736a54b4ca587e537e53a492ea98cad1d2c7 Mon Sep 17 00:00:00 2001
+From: aiaimimi0920 <153103332+aiaimimi0920@users.noreply.github.com>
+Date: Mon, 7 Sep 2026 10:34:46 +0800
+Subject: [PATCH] feat(rendering): add material HDR post-light
+
+Preserve nonlinear material ordering after native light accumulation. Keep mutable material data private to each fragment and exclude fragment-private values from vertex interpolation limits.
+
+Godot-Patch-Topic: rendering.material-post-light
+---
+ .../scene_shader_forward_clustered.cpp        |  7 ++++
+ .../scene_forward_clustered.glsl              | 37 +++++++++++++++++++
+ servers/rendering/shader_compiler.cpp         |  7 ++++
+ servers/rendering/shader_language.cpp         |  7 +++-
+ servers/rendering/shader_language.h           |  2 +
+ servers/rendering/shader_preprocessor.cpp     |  1 +
+ servers/rendering/shader_types.cpp            | 15 ++++++++
+ 7 files changed, 75 insertions(+), 1 deletion(-)
+
+diff --git a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
+index ab3a4a9f4b94821f809b8e8a6d2fca53fe8e0311..a158113733821c0dd96ab00a64b95d8563b1ecc5 100644
+--- a/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
++++ b/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
+@@ -96,6 +96,7 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
+ 	actions.entry_point_stages["vertex"] = ShaderCompiler::STAGE_VERTEX;
+ 	actions.entry_point_stages["fragment"] = ShaderCompiler::STAGE_FRAGMENT;
+ 	actions.entry_point_stages["light"] = ShaderCompiler::STAGE_FRAGMENT;
++	actions.entry_point_stages["post_light"] = ShaderCompiler::STAGE_FRAGMENT;
+ 
+ 	actions.render_mode_values["blend_add"] = Pair<int *, int>(&blend_mode, BLEND_MODE_ADD);
+ 	actions.render_mode_values["blend_mix"] = Pair<int *, int>(&blend_mode, BLEND_MODE_MIX);
+@@ -772,6 +773,11 @@ void SceneShaderForwardClustered::init(const String p_defines) {
+ 		actions.renames["AO"] = "ao";
+ 		actions.renames["AO_LIGHT_AFFECT"] = "ao_light_affect";
+ 		actions.renames["EMISSION"] = "emission";
++		actions.renames["POST_LIGHT_COLOR"] = "post_light_color";
++		actions.renames["POST_LIGHT_DIFFUSE"] = "post_light_raw_diffuse";
++		actions.renames["POST_LIGHT_SPECULAR"] = "post_light_raw_specular";
++		actions.renames["POST_LIGHT_DIRECT"] = "post_light_direct";
++		actions.renames["MATERIAL_LIGHT_DATA"] = "material_light_data";
+ 		actions.renames["POINT_COORD"] = "point_coord";
+ 		actions.renames["INSTANCE_CUSTOM"] = "instance_custom";
+ 		actions.renames["SCREEN_UV"] = "screen_uv";
+@@ -813,6 +819,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
+ 		actions.renames["SPECULAR_LIGHT"] = "specular_light_highp";
+ 
+ 		actions.usage_defines["NORMAL"] = "#define NORMAL_USED\n";
++		actions.usage_defines["MATERIAL_LIGHT_DATA"] = "#define MATERIAL_LIGHT_DATA_USED\n";
+ 		actions.usage_defines["TANGENT"] = "#define TANGENT_USED\n";
+ 		actions.usage_defines["BINORMAL"] = "@TANGENT";
+ 		actions.usage_defines["RIM"] = "#define LIGHT_RIM_USED\n";
+diff --git a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl b/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
+index de1cb92e51ee49af0d37cad43e141666439599c6..a41e22455c2b006e333d663898653ff2683c307a 100644
+--- a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
++++ b/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
+@@ -998,6 +998,11 @@ layout(set = MATERIAL_UNIFORM_SET, binding = 0, std140) uniform MaterialUniforms
+ /* clang-format on */
+ #endif
+ 
++#ifdef MATERIAL_LIGHT_DATA_USED
++// Private to this fragment invocation, shared by all custom-light calls.
++vec4 material_light_data;
++#endif
++
+ #GLOBALS
+ 
+ #ifdef MODE_RENDER_DEPTH
+@@ -1168,6 +1173,9 @@ vec3 encode24(vec3 v) {
+ #endif // MODE_RENDER_NORMAL_ROUGHNESS
+ 
+ void fragment_shader(in SceneData scene_data) {
++#ifdef MATERIAL_LIGHT_DATA_USED
++	material_light_data = vec4(0.0);
++#endif
+ 	uint instance_index = instance_index_interp;
+ 
+ #ifdef PREMUL_ALPHA_USED
+@@ -3137,6 +3145,12 @@ void fragment_shader(in SceneData scene_data) {
+ //nothing happens, so a tree-ssa optimizer will result in no fragment shader :)
+ #else
+ 
++#ifdef POST_LIGHT_CODE_USED
++	// Preserve the custom-light accumulators before native material scaling.
++	vec3 post_light_raw_diffuse = vec3(diffuse_light);
++	vec3 post_light_raw_specular = vec3(direct_specular_light);
++#endif
++
+ 	// multiply by albedo
+ 	diffuse_light *= albedo; // ambient must be multiplied by albedo at the end
+ 
+@@ -3153,6 +3167,19 @@ void fragment_shader(in SceneData scene_data) {
+ 	fog = vec4(unpackHalf2x16(fog_rg), unpackHalf2x16(fog_ba));
+ #endif //!FOG_DISABLED
+ 
++#ifdef POST_LIGHT_CODE_USED
++	vec3 post_light_direct = vec3(diffuse_light + direct_specular_light);
++#ifdef MODE_UNSHADED
++	vec3 post_light_original = vec3(albedo);
++#else
++	vec3 post_light_original = vec3(emission + ambient_light + diffuse_light + direct_specular_light + indirect_specular_light);
++#endif
++	vec3 post_light_color = post_light_original;
++	{
++#CODE : POST_LIGHT
++	}
++#endif
++
+ #ifdef MODE_SEPARATE_SPECULAR
+ 
+ #ifdef MODE_UNSHADED
+@@ -3168,6 +3195,12 @@ void fragment_shader(in SceneData scene_data) {
+ 	specular_buffer = vec4(direct_specular_light + indirect_specular_light, metallic);
+ #endif
+ 
++#ifdef POST_LIGHT_CODE_USED
++	// Keep the original specular attachment; place the material correction in
++	// diffuse so their pre-screen-effect sum equals the post-light result.
++	diffuse_buffer.rgb += post_light_color - post_light_original;
++#endif
++
+ #ifndef FOG_DISABLED
+ 	diffuse_buffer.rgb = diffuse_buffer.rgb * fog.a + fog.rgb;
+ 	specular_buffer.rgb = specular_buffer.rgb * fog.a;
+@@ -3184,6 +3217,10 @@ void fragment_shader(in SceneData scene_data) {
+ //frag_color = vec4(1.0);
+ #endif //USE_NO_SHADING
+ 
++#ifdef POST_LIGHT_CODE_USED
++	frag_color.rgb = post_light_color;
++#endif
++
+ #ifndef FOG_DISABLED
+ 	frag_color.rgb = frag_color.rgb * fog.a + fog.rgb;
+ #endif //!FOG_DISABLED
+diff --git a/servers/rendering/shader_compiler.cpp b/servers/rendering/shader_compiler.cpp
+index 8b6a05440424b7bce4f0b6bee2287fce3b5ae2b3..0c6d5d55001b8a375f9cc2e7f97d600d1e4acfdd 100644
+--- a/servers/rendering/shader_compiler.cpp
++++ b/servers/rendering/shader_compiler.cpp
+@@ -1658,6 +1658,13 @@ Error ShaderCompiler::compile(RSE::ShaderMode p_mode, const String &p_code, Iden
+ 		return err;
+ 	}
+ 
++	if (p_mode == RSE::SHADER_SPATIAL && !p_actions->entry_point_stages.has("post_light")) {
++		for (const SL::ShaderNode::Function &entry : parser.get_shader()->vfunctions) {
++			ERR_FAIL_COND_V_MSG(entry.name == "post_light", ERR_UNAVAILABLE,
++					"post_light() is not supported by this renderer; refusing to omit the material HDR stage.");
++		}
++	}
++
+ 	r_gen_code.defines.clear();
+ 	r_gen_code.code.clear();
+ 	for (int i = 0; i < STAGE_MAX; i++) {
+diff --git a/servers/rendering/shader_language.cpp b/servers/rendering/shader_language.cpp
+index d7dd127f533e1a625f354cd79eedd7ba74160793..f40550782ce8ec39684f4cb9e774da894e9d2b73 100644
+--- a/servers/rendering/shader_language.cpp
++++ b/servers/rendering/shader_language.cpp
+@@ -6576,7 +6576,7 @@ ShaderLanguage::Node *ShaderLanguage::_parse_expression(BlockNode *p_block, cons
+ 													break;
+ 												case ShaderNode::Varying::STAGE_FRAGMENT:
+ 													if (!is_out_arg) {
+-														if (current_function != varying_function_names.fragment && current_function != varying_function_names.light) {
++														if (current_function != varying_function_names.fragment && current_function != varying_function_names.light && current_function != varying_function_names.post_light) {
+ 															error = true;
+ 														}
+ 													} else if (current_function != varying_function_names.fragment) { // inout/out
+@@ -11195,6 +11195,11 @@ Error ShaderLanguage::_parse_shader(const HashMap<StringName, FunctionInfo> &p_f
+ 	}
+ 
+ 	for (const KeyValue<StringName, ShaderNode::Varying> &kv : shader->varyings) {
++		// Fragment-to-light/post-light values are private fragment storage, not
++		// vertex outputs. Match ShaderCompiler's varying-location allocation.
++		if (kv.value.stage == ShaderNode::Varying::STAGE_FRAGMENT) {
++			continue;
++		}
+ 		if (kv.value.stage != ShaderNode::Varying::STAGE_FRAGMENT && (kv.value.type > TYPE_BVEC4 && kv.value.type < TYPE_FLOAT) && kv.value.interpolation != INTERPOLATION_FLAT) {
+ 			_set_tkpos(kv.value.tkpos);
+ 			_set_error(vformat(RTR("Varying with integer data type must be declared with `%s` interpolation qualifier."), "flat"));
+diff --git a/servers/rendering/shader_language.h b/servers/rendering/shader_language.h
+index dce96a6c0aaad6a9697d0b6f8774498765ee2921..493d87e1d87530e188e94183aad6eb8d33f925d0 100644
+--- a/servers/rendering/shader_language.h
++++ b/servers/rendering/shader_language.h
+@@ -362,10 +362,12 @@ public:
+ 		StringName fragment;
+ 		StringName vertex;
+ 		StringName light;
++		StringName post_light;
+ 		VaryingFunctionNames() {
+ 			fragment = "fragment";
+ 			vertex = "vertex";
+ 			light = "light";
++			post_light = "post_light";
+ 		}
+ 	};
+ 
+diff --git a/servers/rendering/shader_preprocessor.cpp b/servers/rendering/shader_preprocessor.cpp
+index dea79507d4e82b26f568752bd22966fabc9cdc76..fc4f07b3225d08391b51ccbda6533a226a2128f5 100644
+--- a/servers/rendering/shader_preprocessor.cpp
++++ b/servers/rendering/shader_preprocessor.cpp
+@@ -1349,6 +1349,7 @@ void ShaderPreprocessor::_prepare_state(ShaderPreprocessor::State &rp_state, con
+ 
+ 		if (rendering_method == "forward_plus") {
+ 			insert_builtin_define("CURRENT_RENDERER", _MKSTR(2), rp_state);
++			insert_builtin_define("HAS_MATERIAL_POST_LIGHT", _MKSTR(1), rp_state);
+ 		} else if (rendering_method == "mobile") {
+ 			insert_builtin_define("CURRENT_RENDERER", _MKSTR(1), rp_state);
+ 		} else { // gl_compatibility
+diff --git a/servers/rendering/shader_types.cpp b/servers/rendering/shader_types.cpp
+index 830256937639cacc229e061548045ca3805117fe..239522fd3e751861753d93ebe0c5bd3a0421cb8c 100644
+--- a/servers/rendering/shader_types.cpp
++++ b/servers/rendering/shader_types.cpp
+@@ -193,6 +193,7 @@ ShaderTypes::ShaderTypes() {
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].built_ins["FOG"] = ShaderLanguage::TYPE_VEC4; // TODO consider adding to light shader
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].built_ins["RADIANCE"] = ShaderLanguage::TYPE_VEC4;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].built_ins["IRRADIANCE"] = ShaderLanguage::TYPE_VEC4;
++	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].built_ins["MATERIAL_LIGHT_DATA"] = ShaderLanguage::TYPE_VEC4;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].can_discard = true;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["fragment"].main_function = true;
+ 
+@@ -230,12 +231,26 @@ ShaderTypes::ShaderTypes() {
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["ROUGHNESS"] = constt(ShaderLanguage::TYPE_FLOAT);
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["DIFFUSE_LIGHT"] = ShaderLanguage::TYPE_VEC3;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["SPECULAR_LIGHT"] = ShaderLanguage::TYPE_VEC3;
++	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["MATERIAL_LIGHT_DATA"] = ShaderLanguage::TYPE_VEC4;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["ALPHA"] = ShaderLanguage::TYPE_FLOAT;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].built_ins["SCREEN_UV"] = constt(ShaderLanguage::TYPE_VEC2);
+ 
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].can_discard = true;
+ 	shader_modes[RSE::SHADER_SPATIAL].functions["light"].main_function = true;
+ 
++	// Material-local HDR processing after direct-light accumulation, before fog.
++	// Fragment varyings are read-only here, as they are in light().
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].main_function = true;
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["POST_LIGHT_COLOR"] = ShaderLanguage::TYPE_VEC3;
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["POST_LIGHT_DIFFUSE"] = constt(ShaderLanguage::TYPE_VEC3);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["POST_LIGHT_SPECULAR"] = constt(ShaderLanguage::TYPE_VEC3);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["POST_LIGHT_DIRECT"] = constt(ShaderLanguage::TYPE_VEC3);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["MATERIAL_LIGHT_DATA"] = constt(ShaderLanguage::TYPE_VEC4);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["FRAGCOORD"] = constt(ShaderLanguage::TYPE_VEC4);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["UV"] = constt(ShaderLanguage::TYPE_VEC2);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["UV2"] = constt(ShaderLanguage::TYPE_VEC2);
++	shader_modes[RSE::SHADER_SPATIAL].functions["post_light"].built_ins["SCREEN_UV"] = constt(ShaderLanguage::TYPE_VEC2);
++
+ 	// spatial render modes
+ 	{
+ 		shader_modes[RSE::SHADER_SPATIAL].modes.push_back({ PNAME("blend"), "mix", "add", "sub", "mul", "premul_alpha" });
+
+base-commit: c51ff06e8836a70ea905701c081bf94124dcd6ce
+prerequisite-patch-id: b38459b409a3326aed65d2433e1341638171f884
+prerequisite-patch-id: b205f59ead6c0d8f2c43e71c9f74d4c0d997491c
+prerequisite-patch-id: 4dcdddc73066f768cb97c56444abacb21bda061c
+prerequisite-patch-id: f1bb4484ef56612b7deaad0234ab71ef54278114
+prerequisite-patch-id: 4dd1cec6888d5160c85be2072b9e5dd05411d007
+prerequisite-patch-id: 73c65ea8aa25ee3915ec20f693bd27deebfd512e
+prerequisite-patch-id: 0000000000000000000000000000000000000000
+prerequisite-patch-id: 8c55a8201fec417bc2629b903ea2d630aedab1d8
+prerequisite-patch-id: 9dfaaac9d4a47edf9d1eccce8fa66b69e674a911
+prerequisite-patch-id: 17fa223ec74d20c7792e45826a4f0d8ecd7f85d7
+prerequisite-patch-id: 0fb9ef780b3f10a7e82968e44defda508734fa91
+prerequisite-patch-id: 0000000000000000000000000000000000000000
+prerequisite-patch-id: dc8aa901272b27086c9045fc0b9335986d3a8128
+prerequisite-patch-id: 0ce30d5045f596dbc6bf72cbcd9bb16472513013
+prerequisite-patch-id: 50d820c0fb3ac27ddef8f76b133637558f8bcc8e
+prerequisite-patch-id: 69b2baab747aed9362c0ca4c161fc02e5970db44
+prerequisite-patch-id: 41b4bd5af73a2a33c2e64048b72e0d4f3c664f19
+prerequisite-patch-id: 44c3271900a02cc9b76bea0eeab8318468df3773
+prerequisite-patch-id: 14ad80fb2ee81b00b9194186196bba9d350bc28e
+prerequisite-patch-id: 67692c41af9b4e8c91298594cc3db77e981863de
+prerequisite-patch-id: d5e37dc01427a0639bba6123e6afee995d62ef4a
+prerequisite-patch-id: 2e5d11daca8780d00fe2d10677ac0c26098fae5c
+prerequisite-patch-id: 06b6906be778d545881f82f2431b2204eb052a6c
+prerequisite-patch-id: 6f98206b25188cf56bc55e3fbad4fff5da6d6d4e
+prerequisite-patch-id: 9c598b9a701c8d9fb585255c239a2f64c998f3a0
+prerequisite-patch-id: 148113e476c059293ce209839c317a4945cc1899
+prerequisite-patch-id: 68f8ac60d0f60d3ac0bb1fe23aa79abd660c2009

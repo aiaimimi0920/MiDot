@@ -24,8 +24,9 @@ is available, so icon fonts and theme strings can replace small texture assets.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `bf3bddf9cd610bf4d8ecea2b7455755b8f3a3bf0`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.button-text-icon` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

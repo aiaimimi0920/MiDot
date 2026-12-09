@@ -25,8 +25,9 @@ the global `ColorRole` enum or baking derived colors into every theme item.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `bb8d8c4c70023c73c05046ac385e4830d79424dd`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.color-role-transform` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

@@ -36,18 +36,8 @@ function Write-Utf8NoBom {
     [System.IO.File]::WriteAllText($Path, $Content, [System.Text.UTF8Encoding]::new($false))
 }
 
-function Get-MatchingGodotProcesses {
-    @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        try {
-            $_.Path -and ([System.IO.Path]::GetFullPath($_.Path) -eq $godot)
-        } catch {
-            $false
-        }
-    })
-}
+. (Join-Path $customizations "scripts/lib/VerificationProcess.ps1")
 
-$baselineIds = @(Get-MatchingGodotProcesses | Select-Object -ExpandProperty Id)
-$leaked = @()
 try {
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
@@ -104,15 +94,14 @@ func _make_visible(visible: bool) -> void:
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $godot --headless --verbose --editor --path $project --quit *> $log
-        $exitCode = $LASTEXITCODE
+        $exitCode = Invoke-VerificationProcess -Executable $godot -Arguments @('--headless', '--verbose', '--editor', '--path', $project, '--quit') -WorkingDirectory $engine -LogPath $log
     } finally {
         $ErrorActionPreference = $previousErrorActionPreference
     }
 
-    $content = Get-Content -LiteralPath $log -Raw
+    $content = Get-Content -LiteralPath $log -Raw -Encoding UTF8
     if ($exitCode -ne 0) {
-        Get-Content -LiteralPath $log
+        Get-Content -LiteralPath $log -Encoding UTF8
         throw "Legacy main-screen plugin smoke expected exit code 0, got $exitCode."
     }
     foreach ($unexpected in @(
@@ -123,22 +112,15 @@ func _make_visible(visible: bool) -> void:
         "Cannot get path of node as it is not in a scene tree"
     )) {
         if ($content.IndexOf($unexpected, [System.StringComparison]::Ordinal) -ge 0) {
-            Get-Content -LiteralPath $log
+            Get-Content -LiteralPath $log -Encoding UTF8
             throw "Legacy main-screen plugin shutdown emitted forbidden diagnostic: $unexpected"
         }
     }
 } finally {
-    $leaked = @(Get-MatchingGodotProcesses | Where-Object { $baselineIds -notcontains $_.Id })
-    foreach ($process in $leaked) {
-        Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    }
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
     }
 }
 
-if ($leaked.Count -ne 0) {
-    throw "Cleaned $($leaked.Count) leaked Godot smoke process(es)."
-}
 
 Write-Output "Legacy main-screen dock cleanup smoke passed."

@@ -1,4 +1,4 @@
-From 10136b15300d0af31dae9cab84e465777c12d681 Mon Sep 17 00:00:00 2001
+From 4385d2521f71906e0ba1be52fd45176af13ff63a Mon Sep 17 00:00:00 2001
 From: aiaimimi0920 <153103332+aiaimimi0920@users.noreply.github.com>
 Date: Sun, 30 Aug 2026 00:46:08 +0800
 Subject: [PATCH] Core: add scriptable process API
@@ -664,4 +664,4 @@ index 2eeb11c87136beeb0d705bd2bd6ab84b5ccb2f30..48b86e397539ef6ef33fcc226c526893
  	virtual Error kill(const ProcessID &p_pid) override;
  	virtual int get_process_id() const override;
 
-base-commit: 5d1cd20f9117e4721fce626454e2323eb9462d0a
+base-commit: c51ff06e8836a70ea905701c081bf94124dcd6ce
