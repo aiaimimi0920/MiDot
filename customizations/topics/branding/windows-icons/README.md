@@ -18,8 +18,9 @@ Godot binaries.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `11ae6bfcc714c375e399156a93e8fc4b466501aa`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `branding.windows-icons` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

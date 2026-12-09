@@ -6,10 +6,9 @@ MiDot 是 Godot 定制功能的**补丁与构建编排仓库**，不是一份压
 MiDot/                         Git origin: aiaimimi0920/MiDot
 ├── customizations/            功能主题、补丁、锁文件及维护脚本
 ├── AGENTS.md                  工作区与上游维护约定
-├── engine/                    独立 Git 仓库，根仓库忽略
-│   ├── master                 锁定的官方上游镜像
-│   └── personal/main          官方基线 + 按主题组织的个人提交
-└── export/                    编译发布输出，根仓库忽略
+└── engine/                    独立 Git 仓库，根仓库忽略
+    ├── master                 锁定的官方上游镜像
+    └── personal/main          官方基线 + 按主题组织的个人提交
 ```
 
 ## 新环境初始化
@@ -52,7 +51,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customizations\scripts
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customizations\scripts\verify-stack.ps1
 ```
 
-不要直接编辑生成的 `patches/`、`series.txt`、`stack.lock.json` 或 `personal-history.bundle`。按改动主题执行相应功能验证，再构建引擎并发布到 `export/`。构建依赖和平台说明见初始化后 `engine/README.md` 及其中的构建脚本。
+不要直接编辑生成的 `patches/`、`series.txt`、`stack.lock.json` 或 `personal-history.bundle`。按改动主题执行相应功能验证，再用下面的正式构建入口生成运行包。构建依赖和平台说明见初始化后 `engine/README.md`。
+
+## 默认构建与产物位置
+
+Windows 执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File customizations/scripts/build-release.ps1`；Linux 执行 `python3 customizations/scripts/build-release.py`。
+默认构建 editor 和两种导出模板，先在本机 Release 外暂存并检查，再投放到 Windows 的 `C:/Users/Public/Project/Release/MiDot` 或 Linux 的 `~/Project/Release/MiDot`，供现有后台服务自动分发。
+只验证而不投放时加 `-StageOnly` / `--stage-only`。
+
+新流程按完整文件清单更新自产物，保留服务管理文件，失败保留投放屏障和恢复备份。包根只放一个主程序，模板放入 TPZ。旧 `export/` 已退役，验证脚本使用 `engine/bin/`；现有克隆的旧文件不会由构建脚本自动删除。
+暂存清理使用 `python customizations/scripts/clean-build-staging.py` 预览，加 `--apply` 执行；默认保留最新两份完成构建和七天内的构建，恢复备份始终保留。
+具体参数、依赖、布局和失败恢复见 [构建与分发接入](customizations/BUILD-RELEASE.md)。
 
 只校验 catalog、不获取引擎时可以执行：
 

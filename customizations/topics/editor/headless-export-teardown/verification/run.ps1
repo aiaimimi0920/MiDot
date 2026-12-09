@@ -15,10 +15,10 @@ if ([string]::IsNullOrWhiteSpace($EnginePath)) {
 $engine = [System.IO.Path]::GetFullPath($EnginePath)
 
 if ([string]::IsNullOrWhiteSpace($GodotExecutable)) {
-    $GodotExecutable = Join-Path $engine "bin\godot.windows.editor.dev.x86_64.console.exe"
+    $GodotExecutable = Join-Path $engine "bin\godot.windows.editor.x86_64.exe"
 }
 if ([string]::IsNullOrWhiteSpace($TemplateExecutable)) {
-    $TemplateExecutable = Join-Path $customizations "..\export\godot.windows.template_release.x86_64.exe"
+    $TemplateExecutable = Join-Path $engine "bin\godot.windows.template_release.x86_64.exe"
 }
 $godot = [System.IO.Path]::GetFullPath($GodotExecutable)
 $template = [System.IO.Path]::GetFullPath($TemplateExecutable)
@@ -46,18 +46,8 @@ function Write-Utf8NoBom {
     [System.IO.File]::WriteAllText($Path, $Content, $encoding)
 }
 
-function Get-MatchingGodotProcesses {
-    @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        try {
-            $_.Path -and ([System.IO.Path]::GetFullPath($_.Path) -eq $godot)
-        } catch {
-            $false
-        }
-    })
-}
+. (Join-Path $customizations "scripts/lib/VerificationProcess.ps1")
 
-$baselineIds = @(Get-MatchingGodotProcesses | Select-Object -ExpandProperty Id)
-$leaked = @()
 try {
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
@@ -106,36 +96,28 @@ texture_format/etc2_astc=false
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $godot --headless --path $project --export-release "windows-release-64" $output *> $log
-        $exitCode = $LASTEXITCODE
+        $exitCode = Invoke-VerificationProcess -Executable $godot -Arguments @('--headless', '--path', $project, '--export-release', 'windows-release-64', $output) -WorkingDirectory $engine -LogPath $log
     } finally {
         $ErrorActionPreference = $previousErrorActionPreference
     }
 
-    $content = Get-Content -LiteralPath $log -Raw
+    $content = Get-Content -LiteralPath $log -Raw -Encoding UTF8
     if ($exitCode -ne 1) {
-        Get-Content -LiteralPath $log
+        Get-Content -LiteralPath $log -Encoding UTF8
         throw "Failed-export smoke expected exit code 1, got $exitCode."
     }
     if ($content.IndexOf('Parameter "singleton" is null', [System.StringComparison]::Ordinal) -ge 0) {
         throw "Editor singleton null diagnostic reappeared during failed-export teardown."
     }
     if ($content.IndexOf('Project export for preset "windows-release-64" failed.', [System.StringComparison]::Ordinal) -lt 0) {
-        Get-Content -LiteralPath $log
+        Get-Content -LiteralPath $log -Encoding UTF8
         throw "Expected failed-export diagnostic was not emitted."
     }
 } finally {
-    $leaked = @(Get-MatchingGodotProcesses | Where-Object { $baselineIds -notcontains $_.Id })
-    foreach ($process in $leaked) {
-        Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    }
     if (Test-Path -LiteralPath $project) {
         Remove-Item -LiteralPath $project -Recurse -Force
     }
 }
 
-if ($leaked.Count -ne 0) {
-    throw "Cleaned $($leaked.Count) leaked Godot smoke process(es)."
-}
 
 Write-Output "Headless failed-export teardown smoke passed."

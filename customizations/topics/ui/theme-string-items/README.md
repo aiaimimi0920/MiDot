@@ -27,8 +27,9 @@ hard-coding them in individual controls.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `cdded424f1496efeff24e727c8d5b24d1c43baa1`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.theme-string-items` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

@@ -37,8 +37,9 @@ determined reverse engineer, or add authenticated encryption.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `728cc9a6bd8f293dbb79236d203e47ff308fddbf`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `security.encrypted-key-reversal` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

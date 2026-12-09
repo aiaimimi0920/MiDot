@@ -30,12 +30,9 @@ operation to a single blocking `OS.execute()` call.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `df077b5fed582a0437149ee09d7ac45dab566af9`.
-- Pipe-handle validation follow-up:
-  `8264caab9a17707555ed647806011c741b13f98b`.
-- Process resource lifecycle follow-up:
-  `69903a894c4fe3607fc46d14c13ac0c1099068e5`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `runtime.process-api` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

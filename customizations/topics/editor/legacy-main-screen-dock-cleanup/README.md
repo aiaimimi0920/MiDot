@@ -18,8 +18,9 @@ its icon textures for every legacy main-screen plugin.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `661246efd04f9fb4c040e9ae48b987817414fb5f`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `editor.legacy-main-screen-dock-cleanup` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

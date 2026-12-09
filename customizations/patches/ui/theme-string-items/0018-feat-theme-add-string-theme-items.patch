@@ -1,4 +1,4 @@
-From 578db0140d40fae512985fb26bae8bfd733dfd0a Mon Sep 17 00:00:00 2001
+From ae39e1d6a4905d0ebe9747ea74325092a9076a68 Mon Sep 17 00:00:00 2001
 From: aiaimimi0920 <153103332+aiaimimi0920@users.noreply.github.com>
 Date: Mon, 31 Aug 2026 01:28:43 +0800
 Subject: [PATCH] feat(theme): add string theme items
@@ -23,7 +23,7 @@ Godot-Patch-Topic: ui.theme-string-items
  15 files changed, 783 insertions(+), 18 deletions(-)
 
 diff --git a/doc/classes/Control.xml b/doc/classes/Control.xml
-index 0044e63c4314a25456a5a32bd53388ff66f1c0af..f390a53dd34bc581b901bf2aa9894acf7f5ebd81 100644
+index 4e2cf1a032fbc5a8dac0d4835dacdeba9c33ffb0..3c70f1a28035659da0a6b32f6f154cfea17f1e67 100644
 --- a/doc/classes/Control.xml
 +++ b/doc/classes/Control.xml
 @@ -364,6 +364,14 @@
@@ -675,7 +675,7 @@ index 0366faef0d617ba6bca9e5c8872e39c095cabee7..db5d8436ebbfa7bb6a56885a963b323b
  	void _color_item_changed(Color p_value, String p_item_name);
  	void _constant_item_changed(float p_value, String p_item_name);
 diff --git a/scene/gui/control.cpp b/scene/gui/control.cpp
-index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad3396900a 100644
+index b1dcfd3ede371c8d73d7c4fa4aefcda656cbe647..bc79e0e2f78d4a30d297a49c2ab143084ec2e348 100644
 --- a/scene/gui/control.cpp
 +++ b/scene/gui/control.cpp
 @@ -265,8 +265,10 @@ void Control::get_argument_options(const StringName &p_function, int p_idx, List
@@ -754,7 +754,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  			case Theme::DATA_TYPE_SOUND: {
  				if (data.theme_sound_override.has(E.item_name)) {
-@@ -3859,6 +3878,7 @@ void Control::_invalidate_theme_cache() {
+@@ -3858,6 +3877,7 @@ void Control::_invalidate_theme_cache() {
  	data.theme_audio_cache.clear();
  	data.theme_color_role_cache.clear();
  	data.theme_color_scheme_cache.clear();
@@ -762,7 +762,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  }
  
  void Control::_update_theme_item_cache() {
-@@ -4214,6 +4234,30 @@ Ref<ColorScheme> Control::get_theme_color_scheme(const StringName &p_name, const
+@@ -4213,6 +4233,30 @@ Ref<ColorScheme> Control::get_theme_color_scheme(const StringName &p_name, const
  	return color_scheme;
  }
  
@@ -793,7 +793,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  Variant Control::get_theme_item(Theme::DataType p_data_type, const StringName &p_name, const StringName &p_theme_type) const {
  	switch (p_data_type) {
  		case Theme::DATA_TYPE_COLOR:
-@@ -4234,6 +4278,8 @@ Variant Control::get_theme_item(Theme::DataType p_data_type, const StringName &p
+@@ -4233,6 +4277,8 @@ Variant Control::get_theme_item(Theme::DataType p_data_type, const StringName &p
  			return get_theme_color_role(p_name, p_theme_type);
  		case Theme::DATA_TYPE_COLOR_SCHEME:
  			return get_theme_color_scheme(p_name, p_theme_type);
@@ -802,7 +802,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  		case Theme::DATA_TYPE_MAX:
  			break; // Can't happen, but silences warning.
  	}
-@@ -4287,6 +4333,11 @@ Variant Control::get_used_theme_item(const String &p_full_name, const StringName
+@@ -4286,6 +4332,11 @@ Variant Control::get_used_theme_item(const String &p_full_name, const StringName
  		if (has_theme_sound(name)) {
  			return get_theme_sound(name);
  		}
@@ -814,7 +814,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  	} else {
  		ERR_FAIL_V_MSG(Variant(), vformat("The property %s is not a theme item.", p_full_name));
  	}
-@@ -4453,6 +4504,23 @@ bool Control::has_theme_color_scheme(const StringName &p_name, const StringName
+@@ -4452,6 +4503,23 @@ bool Control::has_theme_color_scheme(const StringName &p_name, const StringName
  	return data.theme_owner->has_theme_item_in_types(Theme::DATA_TYPE_COLOR_SCHEME, p_name, theme_types);
  }
  
@@ -838,7 +838,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  /// Local property overrides.
  
  void Control::add_theme_icon_override(const StringName &p_name, RequiredParam<Texture2D> p_icon) {
-@@ -4544,6 +4612,12 @@ void Control::add_theme_color_scheme_override(const StringName &p_name, Required
+@@ -4543,6 +4611,12 @@ void Control::add_theme_color_scheme_override(const StringName &p_name, Required
  	_notify_theme_override_changed();
  }
  
@@ -851,7 +851,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  void Control::remove_theme_icon_override(const StringName &p_name) {
  	ERR_MAIN_THREAD_GUARD;
  	if (data.theme_icon_override.has(p_name)) {
-@@ -4614,6 +4688,12 @@ void Control::remove_theme_color_scheme_override(const StringName &p_name) {
+@@ -4613,6 +4687,12 @@ void Control::remove_theme_color_scheme_override(const StringName &p_name) {
  	_notify_theme_override_changed();
  }
  
@@ -864,7 +864,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  bool Control::has_theme_icon_override(const StringName &p_name) const {
  	ERR_READ_THREAD_GUARD_V(false);
  	const Ref<Texture2D> *tex = data.theme_icon_override.getptr(p_name);
-@@ -4668,6 +4748,11 @@ bool Control::has_theme_color_scheme_override(const StringName &p_name) const {
+@@ -4667,6 +4747,11 @@ bool Control::has_theme_color_scheme_override(const StringName &p_name) const {
  	return color_scheme != nullptr;
  }
  
@@ -876,7 +876,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  /// Default theme properties.
  
  float Control::get_theme_default_base_scale() const {
-@@ -5330,6 +5415,7 @@ void Control::_bind_methods() {
+@@ -5329,6 +5414,7 @@ void Control::_bind_methods() {
  	ClassDB::bind_method(D_METHOD("add_theme_sound_override", "name", "audio"), &Control::add_theme_sound_override);
  	ClassDB::bind_method(D_METHOD("add_theme_color_role_override", "name", "color_role"), &Control::add_theme_color_role_override);
  	ClassDB::bind_method(D_METHOD("add_theme_color_scheme_override", "name", "color_scheme"), &Control::add_theme_color_scheme_override);
@@ -884,7 +884,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  	ClassDB::bind_method(D_METHOD("remove_theme_icon_override", "name"), &Control::remove_theme_icon_override);
  	ClassDB::bind_method(D_METHOD("remove_theme_stylebox_override", "name"), &Control::remove_theme_style_override);
-@@ -5340,6 +5426,7 @@ void Control::_bind_methods() {
+@@ -5339,6 +5425,7 @@ void Control::_bind_methods() {
  	ClassDB::bind_method(D_METHOD("remove_theme_sound_override", "name"), &Control::remove_theme_sound_override);
  	ClassDB::bind_method(D_METHOD("remove_theme_color_role_override", "name"), &Control::remove_theme_color_role_override);
  	ClassDB::bind_method(D_METHOD("remove_theme_color_scheme_override", "name"), &Control::remove_theme_color_scheme_override);
@@ -892,7 +892,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  	ClassDB::bind_method(D_METHOD("get_theme_icon", "name", "theme_type"), &Control::get_theme_icon, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("get_theme_stylebox", "name", "theme_type"), &Control::get_theme_stylebox, DEFVAL(StringName()));
-@@ -5350,6 +5437,7 @@ void Control::_bind_methods() {
+@@ -5349,6 +5436,7 @@ void Control::_bind_methods() {
  	ClassDB::bind_method(D_METHOD("get_theme_sound", "name", "theme_type"), &Control::get_theme_sound, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("get_theme_color_role", "name", "theme_type"), &Control::get_theme_color_role, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("get_theme_color_scheme", "name", "theme_type"), &Control::get_theme_color_scheme, DEFVAL(StringName()));
@@ -900,7 +900,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  	ClassDB::bind_method(D_METHOD("has_theme_icon_override", "name"), &Control::has_theme_icon_override);
  	ClassDB::bind_method(D_METHOD("has_theme_stylebox_override", "name"), &Control::has_theme_stylebox_override);
-@@ -5360,6 +5448,7 @@ void Control::_bind_methods() {
+@@ -5359,6 +5447,7 @@ void Control::_bind_methods() {
  	ClassDB::bind_method(D_METHOD("has_theme_sound_override", "name"), &Control::has_theme_sound_override);
  	ClassDB::bind_method(D_METHOD("has_theme_color_role_override", "name"), &Control::has_theme_color_role_override);
  	ClassDB::bind_method(D_METHOD("has_theme_color_scheme_override", "name"), &Control::has_theme_color_scheme_override);
@@ -908,7 +908,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  	ClassDB::bind_method(D_METHOD("has_theme_icon", "name", "theme_type"), &Control::has_theme_icon, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("has_theme_stylebox", "name", "theme_type"), &Control::has_theme_stylebox, DEFVAL(StringName()));
-@@ -5370,6 +5459,7 @@ void Control::_bind_methods() {
+@@ -5369,6 +5458,7 @@ void Control::_bind_methods() {
  	ClassDB::bind_method(D_METHOD("has_theme_sound", "name", "theme_type"), &Control::has_theme_sound, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("has_theme_color_role", "name", "theme_type"), &Control::has_theme_color_role, DEFVAL(StringName()));
  	ClassDB::bind_method(D_METHOD("has_theme_color_scheme", "name", "theme_type"), &Control::has_theme_color_scheme, DEFVAL(StringName()));
@@ -916,7 +916,7 @@ index 5b4050b7f30064994e83ba8fa496296475f61629..27533c8c5fcd0a396d8df1fee9c50dad
  
  	ClassDB::bind_method(D_METHOD("get_theme_default_base_scale"), &Control::get_theme_default_base_scale);
  	ClassDB::bind_method(D_METHOD("get_theme_default_font"), &Control::get_theme_default_font);
-@@ -5768,4 +5858,5 @@ Control::~Control() {
+@@ -5767,4 +5857,5 @@ Control::~Control() {
  	data.theme_sound_override.clear();
  	data.theme_color_role_override.clear();
  	data.theme_color_scheme_override.clear();
@@ -1801,19 +1801,19 @@ index 0a6b71bf2e4ae2bcc637c23a48361d598d83a37c..b10cb1e6af745c076798f0991e37b989
  	Window *root = SceneTree::get_singleton()->get_root();
  
 
-base-commit: 5d1cd20f9117e4721fce626454e2323eb9462d0a
+base-commit: c51ff06e8836a70ea905701c081bf94124dcd6ce
 prerequisite-patch-id: b38459b409a3326aed65d2433e1341638171f884
 prerequisite-patch-id: b205f59ead6c0d8f2c43e71c9f74d4c0d997491c
 prerequisite-patch-id: 4dcdddc73066f768cb97c56444abacb21bda061c
-prerequisite-patch-id: 34eb3988424d10f34043f09ec0c44ce34db72683
+prerequisite-patch-id: f1bb4484ef56612b7deaad0234ab71ef54278114
 prerequisite-patch-id: 4dd1cec6888d5160c85be2072b9e5dd05411d007
 prerequisite-patch-id: 73c65ea8aa25ee3915ec20f693bd27deebfd512e
-prerequisite-patch-id: bdb0025d4207a7cf0e1466ca96b2824d238b3caf
+prerequisite-patch-id: 0000000000000000000000000000000000000000
 prerequisite-patch-id: 8c55a8201fec417bc2629b903ea2d630aedab1d8
 prerequisite-patch-id: 9dfaaac9d4a47edf9d1eccce8fa66b69e674a911
 prerequisite-patch-id: 17fa223ec74d20c7792e45826a4f0d8ecd7f85d7
 prerequisite-patch-id: 0fb9ef780b3f10a7e82968e44defda508734fa91
-prerequisite-patch-id: 2af824bf187ff13746bd620b1032f57d166c0114
+prerequisite-patch-id: 0000000000000000000000000000000000000000
 prerequisite-patch-id: dc8aa901272b27086c9045fc0b9335986d3a8128
 prerequisite-patch-id: 0ce30d5045f596dbc6bf72cbcd9bb16472513013
 prerequisite-patch-id: 50d820c0fb3ac27ddef8f76b133637558f8bcc8e

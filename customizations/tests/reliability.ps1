@@ -35,9 +35,9 @@ Assert-TestEqual 3 $blocked.ExitCode 'A new update ignored the pending update.'
 $changedSafety = Invoke-TestScript -Name 'update-engine.ps1' -Arguments @('-EnginePath', $bootstrapped, '-StackPath', $stack, '-Finalize')
 Assert-TestEqual 3 $changedSafety.ExitCode 'Finalization accepted a changed safety ref.'
 [void](Invoke-TestGit -Repository $bootstrapped -Arguments @('update-ref', [string]$pending.backupRef, $beforeConflict))
-# Simulate the old documented workflow before finalization; it must also recover.
-$manualExport = Invoke-TestScript -Name 'export-patches.ps1' -Arguments @('-EnginePath', $bootstrapped, '-StackPath', $stack, '-Replace')
-Assert-TestEqual 0 $manualExport.ExitCode "Manual post-conflict export failed: $($manualExport.Text)"
+# Finalize directly while the original release base differs from its mirror.
+Assert-TestEqual $newUpstream $pending.originalBase "Pending state lost the pinned base."
+Assert-TestEqual $releaseMirror $pending.originalMirror "Pending state lost the mirror."
 $finished = Invoke-TestScript -Name 'update-engine.ps1' -Arguments @('-EnginePath', $bootstrapped, '-StackPath', $stack, '-Finalize')
 Assert-TestEqual 0 $finished.ExitCode "Finalization failed: $($finished.Text)"
 Assert-TestEqual $target @(Invoke-TestGit -Repository $bootstrapped -Arguments @('rev-parse', 'master'))[0] 'Mirror was not finalized.'
@@ -47,7 +47,7 @@ $again = Invoke-TestScript -Name 'update-engine.ps1' -Arguments @('-EnginePath',
 Assert-TestEqual 0 $again.ExitCode "The next update was blocked: $($again.Text)"
 $noPending = Invoke-TestScript -Name 'update-engine.ps1' -Arguments @('-EnginePath', $bootstrapped, '-StackPath', $stack, '-Finalize')
 Assert-TestEqual 3 $noPending.ExitCode 'Finalize without pending state was accepted.'
-Write-Output 'PASS recovery: conflict, unfinished-operation refusal, manual export, finalize, next update'
+Write-Output 'PASS recovery: conflict, unfinished-operation refusal, pinned base, direct finalize, next update'
 
 # Exercise the shipped verifier via a nonstandard engine and catalog layout.
 $fixtureConfig = Get-Content -LiteralPath (Join-Path $stack 'stack.json') -Raw | ConvertFrom-Json

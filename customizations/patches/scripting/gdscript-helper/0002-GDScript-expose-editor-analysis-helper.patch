@@ -1,4 +1,4 @@
-From efaaf9e9ca4b1d52731a3cd236a231d14e922983 Mon Sep 17 00:00:00 2001
+From c5cdfdb2420540904e2ea598bdd98947eba9b4d4 Mon Sep 17 00:00:00 2001
 From: aiaimimi0920 <153103332+aiaimimi0920@users.noreply.github.com>
 Date: Sun, 30 Aug 2026 01:29:51 +0800
 Subject: [PATCH] GDScript: expose editor analysis helper
@@ -560,5 +560,5 @@ index d1ed8f94bc69d7c4f60c60ff925d32ec1f2e1a1e..48a95db5c56cb40b740466249f863e00
  
  #ifdef TOOLS_ENABLED
 
-base-commit: 5d1cd20f9117e4721fce626454e2323eb9462d0a
+base-commit: c51ff06e8836a70ea905701c081bf94124dcd6ce
 prerequisite-patch-id: b38459b409a3326aed65d2433e1341638171f884

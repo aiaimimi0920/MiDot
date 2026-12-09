@@ -2,6 +2,7 @@
 param(
     [string]$EnginePath,
     [string]$StackPath,
+    [string]$BaseRef,
     [switch]$Replace
 )
 
@@ -35,7 +36,26 @@ try {
         ) -ExitCode 3
     }
 
-    $baseRef = Get-PatchStackShortRef -Config $config
+    if ([string]::IsNullOrWhiteSpace($BaseRef)) {
+        $BaseRef = Get-PatchStackShortRef -Config $config
+        $existingLockPath = Join-Path $stack "stack.lock.json"
+        if (Test-Path -LiteralPath $existingLockPath) {
+            $existingLock = Get-Content -LiteralPath $existingLockPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ([string]$existingLock.upstream.ref -match '^[0-9a-f]{40}$') {
+                $BaseRef = [string]$existingLock.upstream.ref
+            }
+        }
+        $pendingPath = Join-Path (Get-GitDirectory -Repository $engine) "patch-stack-update.json"
+        if (Test-Path -LiteralPath $pendingPath) {
+            $pending = Get-Content -LiteralPath $pendingPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($pending.catalog -ne $stack -or $pending.branch -ne $branch) {
+                Throw-PatchStackError -Message "Pending update belongs to a different catalog or branch."
+            }
+            if ($pending.PSObject.Properties.Name -contains "exportBaseRef") {
+                $BaseRef = [string]$pending.exportBaseRef
+            }
+        }
+    }
     $baseCommit = Resolve-GitCommit -Repository $engine -Reference $baseRef
     $headCommit = Resolve-GitCommit -Repository $engine -Reference "HEAD"
     $ancestor = Invoke-GitCapture -Repository $engine -Arguments @(
@@ -169,6 +189,7 @@ try {
             branch = [string]$config.upstream.branch
             ref = $baseRef
             commit = $baseCommit
+            mirrorCommit = Resolve-GitCommit -Repository $engine -Reference ("refs/heads/" + [string]$config.upstream.branch)
         }
         integration = [ordered]@{
             branch = [string]$config.integrationBranch
@@ -285,4 +306,3 @@ catch {
     }
     exit $exitCode
 }
-

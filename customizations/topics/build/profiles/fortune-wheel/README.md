@@ -26,8 +26,9 @@ without mixing application-specific size choices into engine source changes.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `0824c11d5bb49da28ba3b9fd915ff4eb720fcb2d`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `build.profiles.fortune-wheel` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

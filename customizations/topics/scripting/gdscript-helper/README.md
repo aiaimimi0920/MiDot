@@ -22,8 +22,9 @@ used by external tooling and editor automation.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `6c29e2c8bed2e64cfbf8fd5310b518f56386fac3`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `scripting.gdscript-helper` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

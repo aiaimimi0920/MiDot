@@ -1,53 +1,37 @@
 # Texture Streaming Initialization Order
 
-## Intent and problem
+## Upstream status
 
-Ensure every texture-streaming project setting exists before a Forward renderer
-reads it while assembling its initial shader definitions. The upstream module
-registered these settings at the scene initialization level, after the rendering
-server and its Forward renderer had already been constructed.
+Absorbed by the locked Godot 4.8 beta 3 base
+`c51ff06e8836a70ea905701c081bf94124dcd6ce`. This topic remains registered for
+historical provenance and its initialization-order verifier, but has no active
+personal patch. The former commit had become a comment-only change and was
+removed from the local personal stack during the 2026-11-13 review fixes.
 
 ## Behavior contract
 
-- Builds with the texture-streaming module register all
-  `rendering/textures/streaming/*` settings from `RenderingServer::init()`.
-- Builds without the module do not expose those settings.
-- `TextureStreaming` consumes the registered project values without redefining
-  them during scene-level module initialization.
-- Forward+ and Mobile startup must not emit `Property not found` warnings for
-  texture-streaming settings.
+`modules/texture_streaming/register_types.cpp` calls
+`TextureStreaming::register_project_settings()` at
+`MODULE_INITIALIZATION_LEVEL_CORE`, before renderer initialization. Settings are
+not registered by `RenderingServer::init()` or deferred until scene initialization.
+Builds without the module do not expose its settings.
 
-## Consolidated source
+## Source and dependencies
 
-- `personal/main` commit:
-  `6d03cb106e8e1bce95b8cdd1b844370687b6c5e7`.
-
-## Dependencies
-
-None.
-
-## Important source areas
-
-- `servers/rendering/rendering_server.cpp`
-- `modules/texture_streaming/texture_streaming.cpp`
-- Forward+ and Mobile renderer initialization
+The upstream base implements this behavior. Current active source identities are
+recorded in `customizations/stack.lock.json`; an absent topic entry is intentional.
+There are no personal topic dependencies.
 
 ## Conflict guidance
 
-Preserve the initialization boundary rather than the exact source location:
-the settings must be defined after `ProjectSettings` exists and before either
-Forward renderer calls `GLOBAL_GET`. If upstream moves renderer construction or
-module registration earlier, prefer the new upstream lifecycle and drop this
-patch when it provides the same ordering guarantee.
+Do not restore the retired comment-only patch. Preserve the ordering guarantee:
+ProjectSettings exists before registration, and registration precedes Forward
+renderer setting reads. Reassess upstream lifecycle changes at the next update.
 
 ## Verification
 
-Run the topic verifier, compile editor and Windows template targets, and launch
-a Forward+ project in GUI mode. Reject any startup warning naming
-`rendering/textures/streaming/*`.
-
-## Upstream status
-
-Godot upstream master contained the initialization-order defect at the locked
-base commit. Keep this compatibility patch only until upstream provides an
-equivalent early registration path.
+Run `customizations/scripts/verify-topic.ps1 -Topic runtime.texture-streaming-init-order`
+explicitly: inactive topics are not automatically run by `verify-stack -RunTests`.
+The source check covers core registration in test and application startup paths;
+Forward+ and Mobile startup without missing-setting warnings remain separate
+runtime checks.

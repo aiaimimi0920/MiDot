@@ -30,7 +30,11 @@ function Assert-InitializedEngine {
     $base = Resolve-GitCommit -Repository $Repository -Reference (
         "refs/heads/" + [string]$Config.upstream.branch
     )
-    if ($base -ne [string]$Lock.upstream.commit) {
+    $expectedMirror = [string]$Lock.upstream.commit
+    if ($Lock.upstream.PSObject.Properties.Name -contains "mirrorCommit") {
+        $expectedMirror = [string]$Lock.upstream.mirrorCommit
+    }
+    if ($base -ne $expectedMirror) {
         Throw-PatchStackError -Message "Existing engine upstream mirror differs from the locked base." -ExitCode 3
     }
     $powerShell = (Get-Process -Id $PID).Path
@@ -90,6 +94,13 @@ try {
         "fetch", "--depth=1", "--no-tags", $remote,
         "$($lock.upstream.commit):refs/remotes/$remote/$upstreamBranch"
     ) -Description "Fetch locked official base")
+    if ($lock.upstream.PSObject.Properties.Name -contains "mirrorCommit" -and
+        [string]$lock.upstream.mirrorCommit -ne [string]$lock.upstream.commit) {
+        [void](Invoke-GitChecked -Repository $staging -Arguments @(
+            "fetch", "--depth=1", "--no-tags", $remote,
+            "+$($lock.upstream.mirrorCommit):refs/remotes/$remote/$upstreamBranch"
+        ) -Description "Fetch locked pristine upstream mirror")
+    }
     [void](Invoke-GitChecked -Repository $staging -Arguments @(
         "checkout", "-b", $upstreamBranch, "$remote/$upstreamBranch"
     ) -Description "Create pristine upstream mirror")
@@ -114,7 +125,7 @@ try {
     }
     else {
         [void](Invoke-GitChecked -Repository $staging -Arguments @(
-            "checkout", "-b", $personalBranch
+            "checkout", "-b", $personalBranch, [string]$lock.upstream.commit
         ) -Description "Create empty personal branch")
     }
     Assert-InitializedEngine -Repository $staging -Catalog $stack -Config $config -Lock $lock

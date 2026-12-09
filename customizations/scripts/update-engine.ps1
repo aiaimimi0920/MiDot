@@ -2,6 +2,8 @@
 param(
     [string]$EnginePath,
     [string]$StackPath,
+    [ValidatePattern('^[0-9a-f]{40}$')]
+    [string]$TargetCommit,
     [switch]$RunTests,
     [switch]$Finalize
 )
@@ -34,6 +36,10 @@ try {
     }
 
     $head = Resolve-GitCommit -Repository $engine -Reference "HEAD"
+    $lockedMirror = [string]$lock.upstream.commit
+    if ($lock.upstream.PSObject.Properties.Name -contains "mirrorCommit") {
+        $lockedMirror = [string]$lock.upstream.mirrorCommit
+    }
     $mirrorRef = "refs/heads/" + [string]$config.upstream.branch
     $mirror = Resolve-GitCommit -Repository $engine -Reference $mirrorRef
     $statePath = Join-Path (Get-GitDirectory -Repository $engine) "patch-stack-update.json"
@@ -56,7 +62,15 @@ try {
             Throw-PatchStackError -Message "Pending update safety ref changed; inspect it before finalizing." -ExitCode 3
         }
         $upstreamCommit = Resolve-GitCommit -Repository $engine -Reference ([string]$state.target)
-        if ($mirror -ne [string]$state.originalBase -and $mirror -ne $upstreamCommit) {
+        $mirrorTarget = $upstreamCommit
+        $originalMirror = [string]$state.originalBase
+        $exportBaseRef = Get-PatchStackShortRef -Config $config
+        if ($state.PSObject.Properties.Name -contains "mirrorTarget") {
+            $mirrorTarget = [string]$state.mirrorTarget
+            $originalMirror = [string]$state.originalMirror
+            $exportBaseRef = [string]$state.exportBaseRef
+        }
+        if ($mirror -ne $originalMirror -and $mirror -ne $mirrorTarget) {
             Throw-PatchStackError -Message "Upstream mirror changed outside the pending update." -ExitCode 3
         }
         $originalCatalog = $lock.integration.commit -eq $state.originalHead -and
@@ -74,7 +88,7 @@ try {
         }
         # Export uses the configured remote-tracking ref. Refuse a later fetch
         # rather than silently export a different base than the resumed update.
-        if ((Resolve-GitCommit -Repository $engine -Reference (Get-PatchStackShortRef -Config $config)) -ne $upstreamCommit) {
+        if ((Resolve-GitCommit -Repository $engine -Reference (Get-PatchStackShortRef -Config $config)) -ne $mirrorTarget) {
             Throw-PatchStackError -Message "Upstream tracking ref changed since this update; inspect the pending state." -ExitCode 3
         }
         if ($RunTests -and -not [bool]$state.runTests) {
@@ -89,7 +103,7 @@ try {
                 "After an explicit rebase --abort, inspect and remove the pending state file: $statePath"
             ) -ExitCode 3
         }
-        if ($head -ne [string]$lock.integration.commit -or $mirror -ne [string]$lock.upstream.commit) {
+        if ($head -ne [string]$lock.integration.commit -or $mirror -ne $lockedMirror) {
             Throw-PatchStackError -Message "Integration branch or upstream mirror differs from the exported catalog." -ExitCode 3
         }
         $backupRef = "refs/patch-stack/backups/" + [guid]::NewGuid().ToString("N")
@@ -104,9 +118,30 @@ try {
         ) -Description "Fetch engine upstream")
         $upstreamRef = Get-PatchStackShortRef -Config $config
         $upstreamCommit = Resolve-GitCommit -Repository $engine -Reference $upstreamRef
+        $mirrorTarget = $upstreamCommit
+        $exportBaseRef = $upstreamRef
+        if (-not [string]::IsNullOrWhiteSpace($TargetCommit)) {
+            [void](Invoke-GitChecked -Repository $engine -Arguments @(
+                "fetch", "--no-tags", $remote, $TargetCommit
+            ) -Description "Fetch requested release commit")
+            $upstreamCommit = Resolve-GitCommit -Repository $engine -Reference $TargetCommit
+            $exportBaseRef = $upstreamCommit
+            $officialAncestor = Invoke-GitCapture -Repository $engine -Arguments @(
+                "merge-base", "--is-ancestor", $upstreamCommit, $mirrorTarget
+            )
+            if ($officialAncestor.ExitCode -ne 0) {
+                Throw-PatchStackError -Message "Requested release must be an ancestor of upstream; deepen history if necessary."
+            }
+        }
         $mergeBase = Invoke-GitCapture -Repository $engine -Arguments @("merge-base", "HEAD", $upstreamCommit)
         if ($mergeBase.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($mergeBase.Text)) {
             Throw-PatchStackError -Message "No merge base is available. Deepen the shallow repository before rebasing."
+        }
+        $baseAncestor = Invoke-GitCapture -Repository $engine -Arguments @(
+            "merge-base", "--is-ancestor", [string]$lock.upstream.commit, $upstreamCommit
+        )
+        if ($baseAncestor.ExitCode -ne 0) {
+            Throw-PatchStackError -Message "The target must descend from the locked base. Downgrades require a separately reviewed migration; deepen history if ancestry is unavailable." -ExitCode 3
         }
         $state = [ordered]@{
             schemaVersion = 1
@@ -114,13 +149,16 @@ try {
             configSha256 = $configHash
             branch = $branch
             originalHead = $head
-            originalBase = $mirror
+            originalBase = [string]$lock.upstream.commit
             target = $upstreamCommit
+            originalMirror = $mirror
+            mirrorTarget = $mirrorTarget
+            exportBaseRef = $exportBaseRef
             backupRef = $backupRef
             runTests = [bool]$RunTests
         }
         Write-Utf8NoBom -Path $statePath -Content (($state | ConvertTo-Json) + "`n")
-        Write-Output "Rebasing $branch onto $upstreamRef ($upstreamCommit)..."
+        Write-Output "Rebasing $branch onto $exportBaseRef ($upstreamCommit)..."
         $rebaseResult = Invoke-GitCapture -Repository $engine -Arguments @(
             "rebase", $upstreamCommit
         )
@@ -135,7 +173,7 @@ try {
     }
     Assert-GitBranchNotCheckedOut -Repository $engine -Reference $mirrorRef
     [void](Invoke-GitChecked -Repository $engine -Arguments @(
-        "update-ref", $mirrorRef, $upstreamCommit, $mirror
+        "update-ref", $mirrorRef, $mirrorTarget, $mirror
     ) -Description "Advance pristine mirror without overwriting unrelated changes")
 
     $powerShell = Join-Path $PSHOME "powershell.exe"
@@ -144,7 +182,7 @@ try {
     }
     $exportScript = Join-Path $PSScriptRoot "export-patches.ps1"
     & $powerShell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass `
-        -File $exportScript -EnginePath $engine -StackPath $stack -Replace
+        -File $exportScript -EnginePath $engine -StackPath $stack -BaseRef $exportBaseRef -Replace
     $exportExitCode = $LASTEXITCODE
     if ($exportExitCode -ne 0) {
         Throw-PatchStackError -Message (

@@ -8,6 +8,12 @@ tracked by the workspace repository.
 
 ## Source of truth
 
+Production build/package/delivery now uses `scripts/build-release.ps1` on Windows
+or `scripts/build-release.py` on Linux. It stages outside the watched directory,
+verifies the complete native package, then updates the local `Project/Release/MiDot`
+payload while preserving distribution-service state. See [BUILD-RELEASE.md](BUILD-RELEASE.md).
+Legacy `export/` is retired; verification uses `engine/bin/`. CI diagnostic/archive entry points remain separate.
+
 - `../engine` branch `master` is the pristine upstream mirror.
 - `../engine` branch `personal/main` is the authoritative ordered commit stack.
 - `stack.json` describes stable topics and their dependencies.
@@ -56,6 +62,14 @@ overwrites an existing checkout and always runs strict branch verification.
 `apply-patches.ps1` and `update-engine.ps1` stop on conflicts. They never reset,
 clean, skip, merge, or guess a resolution. Use `git am --abort` or
 `git rebase --abort` to return to the pre-operation state.
+
+To update to an official release snapshot instead of the latest development
+commit, pass its full source commit ID to `update-engine.ps1 -TargetCommit <sha>`.
+The script fetches `master`, keeps the pristine mirror at `origin/master`, and
+rebases personal commits onto the requested ancestor. The generated lock records
+the release base separately from `upstream.mirrorCommit`. Subsequent exports
+preserve the pinned base; an update without `-TargetCommit` resumes following
+`master`. Build 4.8 beta 3 with `GODOT_VERSION_STATUS=beta3` in the environment.
 
 ## Generated files
 

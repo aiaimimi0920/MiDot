@@ -24,8 +24,9 @@ state when a texture is unavailable, reducing small icon-asset duplication.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `fd3d3181aada4b3250148ccae5b45af2eb317bae`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `ui.texture-button-state-text` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 

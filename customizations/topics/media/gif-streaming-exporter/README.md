@@ -13,6 +13,11 @@ unsafe standalone encoder implementation.
 - `write_frame(frame, background_color, frame_delay, bit_depth, dither)`
   requires matching dimensions, composites alpha correctly, and buffers the
   prepared frame. A zero delay uses the default from `begin_export`.
+- All prepared RGBA frames remain buffered until successful finalization or
+  destruction. Memory grows by approximately `width * height * 4 * frame_count`
+  bytes plus encoder overhead; this API does not provide constant-memory encoding.
+- Mipmap inputs export their base level without changing the caller's image.
+  `write_frame` returns false if preparation or frame insertion fails.
 - Delays use legacy GIF hundredths of a second.
 - Bit depths from 1 through 8 select uniform quantization; optional
   Floyd-Steinberg dithering is applied after alpha compositing.
@@ -30,8 +35,9 @@ unsafe standalone encoder implementation.
 
 ## Consolidated source
 
-- `personal/main` commit:
-  `dca2b738065d7e602a621ed2d97bbcb984dc94ac`.
+Current commits are recorded in `customizations/stack.lock.json`: select
+`patches` entries whose `topic` is `media.gif-streaming-exporter` and read
+`sourceCommit`. Historical commits below are provenance, not the current stack.
 
 ## Dependencies
 
