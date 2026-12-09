@@ -10,15 +10,15 @@ import sys
 import tarfile
 
 
-ENGINE_COMMIT = "38b6ddee72e16d9d646057ee6ba533c122afc47c"
-UPSTREAM_COMMIT = "5ec4857b340b6284a18b49b2eda462bd250f219a"
+ENGINE_COMMIT = "919f0283ee110fa66c31f468c1a8112a0cbd7bf7"
+UPSTREAM_COMMIT = "c51ff06e8836a70ea905701c081bf94124dcd6ce"
 BINARY = "godot.linuxbsd.template_release.x86_64"
 PACKAGE = "midot-linux-template-release-x86_64"
 CATALOG_HASHES = {
-    "stack.lock.json": "aee35863851b196c05dc07c6c30e2859abddf2bc42f025b2c10f37e20f2d00c3",
+    "stack.lock.json": "4c7f1d6ddc75f9c19e817668609eef4aba0695c6da58c5611fe02ede369ce4d4",
     "stack.json": "8a9975205ebe21a4a680f85fac99f84f4bc5f3ad0355ca7af1c0fee2a43c133d",
-    "series.txt": "56f09e72fb608a87ad82cf2108a9da9508db6d5b90d75d667abad81a0d6f6bc7",
-    "personal-history.bundle": "d5e00c7c7063383f53392b813e67af494aec24672c5a9d0e5af5a3e0ac49df80",
+    "series.txt": "6e942c14ae961017a4d1eb94e0ab5dd24ea58f568ab59ddf8a7a4de12f540b8d",
+    "personal-history.bundle": "c5cc46b1ca783816312e663e61daa490a471bd5477b9bebb6695722afd97ec85",
 }
 
 
@@ -46,7 +46,7 @@ def verify_sources(repository, engine, before_build=True):
     lock = json.loads((catalog / "stack.lock.json").read_text(encoding="utf-8-sig"))
     if (lock["integration"]["commit"] != ENGINE_COMMIT
             or lock["upstream"]["commit"] != UPSTREAM_COMMIT
-            or lock["patchCount"] != 56 or len(lock["patches"]) != 56):
+            or lock["patchCount"] != 66 or len(lock["patches"]) != 66):
         raise RuntimeError("Unexpected fixed source identity or patch count")
     for patch in lock["patches"]:
         if sha256(catalog / patch["file"]) != patch["sha256"]:
@@ -67,7 +67,7 @@ def verify_sources(repository, engine, before_build=True):
         "engine_commit": actual, "upstream_commit": UPSTREAM_COMMIT,
         "stack_lock_sha256": CATALOG_HASHES["stack.lock.json"],
         "history_bundle_sha256": CATALOG_HASHES["personal-history.bundle"],
-        "catalog_files_sha256": CATALOG_HASHES, "patch_count": 56,
+        "catalog_files_sha256": CATALOG_HASHES, "patch_count": 66,
     }
 
 

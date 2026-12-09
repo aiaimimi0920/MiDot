@@ -11,10 +11,10 @@ import sys
 import tarfile
 import time
 
-ENGINE = "aa99fb9b9e029fb7406c8521bc00efe4565cdf6f"
+ENGINE = "919f0283ee110fa66c31f468c1a8112a0cbd7bf7"
 SOURCES = {
-    "editor/editor_node.cpp": "4e790fb9684baef681553e5370222dad434aacca08edc5558e92344cb2633e7c",
-    "main/main.cpp": "3daf2a8714c6ff740e5eb234bcd620ba4e219b3c074c7aac2ba74bf969085421",
+    "editor/editor_node.cpp": "3b9bce9ac9f90bb33699f20a3fda72eb9e3ca1f10ad896a38a7801d8a978202b",
+    "main/main.cpp": "a891d472aca17377aba72f7c9ca74878110d9594e62b9081e73361548b8e8128",
 }
 
 

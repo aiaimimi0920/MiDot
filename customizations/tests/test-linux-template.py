@@ -40,7 +40,7 @@ class TemplateTests(unittest.TestCase):
     def test_reviewed_catalog_and_every_patch_hash(self):
         with patch.object(builder, "output", side_effect=self.git_output), patch.object(builder.subprocess, "run") as ancestor:
             source = builder.verify_sources(REPOSITORY, self.engine)
-        self.assertEqual(source["patch_count"], 56)
+        self.assertEqual(source["patch_count"], 66)
         self.assertEqual(source["engine_commit"], builder.ENGINE_COMMIT)
         self.assertIn(builder.UPSTREAM_COMMIT, ancestor.call_args.args[0])
 
