@@ -32,7 +32,7 @@ jobs:
       EXPECTED_ENGINE_COMMIT: 919f0283ee110fa66c31f468c1a8112a0cbd7bf7
       EXPECTED_UPSTREAM_COMMIT: c51ff06e8836a70ea905701c081bf94124dcd6ce
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
